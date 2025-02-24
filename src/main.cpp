@@ -5,28 +5,31 @@
 #include <QuickPID.h>
 #include <QTRSensors.h>
 #include "pins.h"
-
+#include "config.h"
+// Init Servos
 Servo front_servo;
 Servo rear_servo;
-
-// PID settings
+// Init PID controller
 volatile bool computeNow = false;
-const uint32_t sampleTimeUs = 10000; // 100ms
 float Setpoint, Input, Output;
-float Kp = 0.07, Ki = 0, Kd = 0;
+QuickPID myPID(
+  &Input, 
+  &Output, 
+  &Setpoint, 
+  Kp, 
+  Ki, 
+  Kd, 
+  QuickPID::pMode::pOnError, 
+  QuickPID::dMode::dOnMeas, 
+  QuickPID::iAwMode::iAwCondition, 
+  QuickPID::Action::direct
+);
 
-// Motor settings
-const int baseSpeed = 100;            // base speed of the motors
-const int MinMaxFront[2] = {20, 255}; // minimum and maximum speed values for the front motors
-const int MinMaxRear[2] = {20, 255};  // minimum and maximum speed values for the rear motors
-const int rearServorange[2] = {960, 1960};
-const int frontServorange[2] = {1000, 2000};
-const int LINE_SENSOR_MIDPOINT = 7500; //  constant for sensor midpoint
-QuickPID myPID(&Input, &Output, &Setpoint, Kp, Ki, Kd, QuickPID::pMode::pOnError, QuickPID::dMode::dOnMeas, QuickPID::iAwMode::iAwCondition, QuickPID::Action::direct);
-Adafruit_NeoPixel pixels(1, NEOPIXEL_PIN, NEO_GRB + NEO_KHZ800);
+// Init NeoPixel
+Adafruit_NeoPixel pixels(NEOPIXEL_COUNT, NEOPIXEL_PIN, NEO_GRB + NEO_KHZ800);
 
+// Init QTR Sensor
 QTRSensors qtr;
-const uint8_t SensorCount = 16;
 uint16_t sensorValues[SensorCount];
 
 void runPid()
@@ -85,7 +88,8 @@ void init_PID()
   case 0:
     Setpoint = LINE_SENSOR_MIDPOINT;
     Input = LINE_SENSOR_MIDPOINT;
-    myPID.SetOutputLimits(-255, 255);
+    myPID.SetOutputLimits(PID_MIN, PID_MAX);
+    myPID.SetSampleTimeUs(sampleTimeUs);
     myPID.SetMode(QuickPID::Control::automatic);
     pid_state = 1;
     return;
@@ -257,9 +261,9 @@ void loop()
     Serial.print(Output);
 #endif
 
-    int frontOutput = map(Output, -255, 255, frontServorange[0], frontServorange[1]);
-    int rearOutput = map(Output, -255, 255, rearServorange[0], rearServorange[1]);  // fixed mapping bug
-    int motorOutput = map(Output, -255, 255, 0, 255);
+    int frontOutput = map(Output, PID_MIN, PID_MAX, frontServorange[0], frontServorange[1]);
+    int rearOutput = map(Output, PID_MIN, PID_MAX, rearServorange[0], rearServorange[1]);  // fixed mapping bug
+    int motorOutput = map(Output, PID_MIN, PID_MAX, 0, 255);
 
 #ifndef WITHOUT_SERVO
     front_servo.writeMicroseconds(frontServorange[1] - frontOutput);
