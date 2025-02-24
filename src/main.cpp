@@ -21,7 +21,8 @@ const int MinMaxFront[2] = {20, 255}; // minimum and maximum speed values for th
 const int MinMaxRear[2] = {20, 255};  // minimum and maximum speed values for the rear motors
 const int rearServorange[2] = {960, 1960};
 const int frontServorange[2] = {1000, 2000};
-QuickPID myPID(&Input, &Output, &Setpoint);
+const int LINE_SENSOR_MIDPOINT = 7500; //  constant for sensor midpoint
+QuickPID myPID(&Input, &Output, &Setpoint, Kp, Ki, Kd, QuickPID::pMode::pOnError, QuickPID::dMode::dOnMeas, QuickPID::iAwMode::iAwCondition, QuickPID::Action::direct);
 Adafruit_NeoPixel pixels(1, NEOPIXEL_PIN, NEO_GRB + NEO_KHZ800);
 
 QTRSensors qtr;
@@ -41,16 +42,16 @@ void set_color(uint8_t r, uint8_t g, uint8_t b)
 
 void set_color_by_position(uint16_t position)
 {
-  int deviation = (int)position - 7500;
+  int deviation = (int)position - LINE_SENSOR_MIDPOINT;
   uint8_t red = 0, green = 0, blue = 0;
   if (deviation < 0)
   { // left side: increase red intensity
-    red = map(abs(deviation), 0, 7500, 0, 255);
+    red = map(abs(deviation), 0, LINE_SENSOR_MIDPOINT, 0, 255);
     green = 255 - red;
   }
   else if (deviation > 0)
   { // right side: increase blue intensity
-    blue = map(deviation, 0, 7500, 0, 255);
+    blue = map(deviation, 0, LINE_SENSOR_MIDPOINT, 0, 255);
     green = 255 - blue;
   }
   else
@@ -82,9 +83,8 @@ void init_PID()
   switch (pid_state)
   {
   case 0:
-    Setpoint = 7500;
-    Input = 7500;
-    myPID.SetTunings(Kp, Ki, Kd);
+    Setpoint = LINE_SENSOR_MIDPOINT;
+    Input = LINE_SENSOR_MIDPOINT;
     myPID.SetOutputLimits(-255, 255);
     myPID.SetMode(QuickPID::Control::automatic);
     pid_state = 1;
@@ -258,7 +258,7 @@ void loop()
 #endif
 
     int frontOutput = map(Output, -255, 255, frontServorange[0], frontServorange[1]);
-    int rearOutput = map(Output, -255, 255, rearServorange[0], frontServorange[1]);
+    int rearOutput = map(Output, -255, 255, rearServorange[0], rearServorange[1]);  // fixed mapping bug
     int motorOutput = map(Output, -255, 255, 0, 255);
 
 #ifndef WITHOUT_SERVO
