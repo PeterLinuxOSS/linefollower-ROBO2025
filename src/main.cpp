@@ -110,7 +110,7 @@ void init_qtr()
   qtr.setSensorPins(SENSOR_PINS, SensorCount);
   qtr.setEmitterPins(EMITTER_ODD, EMITTER_EVEN);
 
-  bool calibrationSuccess = true;
+  bool calibrationSuccess = true;           
   for (uint16_t i = 0; i < 300; i++)
   {
     qtr.calibrate();
@@ -121,7 +121,7 @@ void init_qtr()
     if (cal_result < 300)
     {
       calibrationSuccess = false;
-      break;
+      break;  
     }
   }
 
@@ -218,6 +218,10 @@ void test_sensor()
 
 void setup()
 {
+  ESP32PWM::allocateTimer(0);
+	ESP32PWM::allocateTimer(1);
+	ESP32PWM::allocateTimer(2);
+	ESP32PWM::allocateTimer(3);
   Serial.begin(9600);
   set_color(255, 0, 0);
   init_motors();
@@ -261,13 +265,20 @@ void loop()
     Serial.print(Output);
 #endif
 
-    int frontOutput = map(Output, PID_MIN, PID_MAX, frontServorange[0], frontServorange[1]);
-    int rearOutput = map(Output, PID_MIN, PID_MAX, rearServorange[0], rearServorange[1]);  // fixed mapping bug
+    int frontOutput = map(Output, PID_MIN, PID_MAX, 0, 180);
+    int rearOutput = map(Output, PID_MIN, PID_MAX, 0, 180);  // fixed mapping bug
     int motorOutput = map(Output, PID_MIN, PID_MAX, 0, 255);
 
 #ifndef WITHOUT_SERVO
-    front_servo.writeMicroseconds(frontServorange[1] - frontOutput);
-    rear_servo.writeMicroseconds(rearOutput);
+#ifdef DEBUG
+    Serial.print(" Front: ");
+    Serial.print(frontOutput);
+    Serial.print(" Rear: ");
+    Serial.println(rearOutput);
+#endif
+    rear_servo.write(90);
+    front_servo.write( frontOutput);
+    
 #endif
 
     float diff_front = motorOutput * 0.5;

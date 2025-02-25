@@ -9,7 +9,7 @@ const uint32_t sampleTimeUs = 10000; // 100ms
 const uint8_t SensorCount = 16; // number of sensors
 
 // Motor settings
-const int baseSpeed = 100;            // base speed of the motors
+const int baseSpeed = 80;            // base speed of the motors
 const int MinMaxFront[2] = {20, 255}; // minimum and maximum speed values for the front motors
 const int MinMaxRear[2] = {20, 255};  // minimum and maximum speed values for the rear motors
 const int rearServorange[2] = {960, 1960};
