@@ -9,31 +9,24 @@
 // Init Servos
 Servo front_servo;
 Servo rear_servo;
-int frontOutput;
-int rearOutput;
-int motorOutput;
-float diff_front;
-float diff_rear;
-int frontLeftSpeed;
-int frontRightSpeed;
-int rearLeftSpeed;
-int rearRightSpeed;
-
 // Init PID controller
 volatile bool computeNow = false;
 float Setpoint, Input, Output;
 QuickPID myPID(
-  &Input, 
-  &Output, 
-  &Setpoint, 
-  Kp, 
-  Ki, 
-  Kd, 
-  QuickPID::pMode::pOnError, 
-  QuickPID::dMode::dOnMeas, 
-  QuickPID::iAwMode::iAwCondition, 
-  QuickPID::Action::direct
-);
+    &Input,
+    &Output,
+    &Setpoint,
+    Kp,
+    Ki,
+    Kd,
+    QuickPID::pMode::pOnError,
+    QuickPID::dMode::dOnMeas,
+    QuickPID::iAwMode::iAwCondition,
+    QuickPID::Action::direct);
+
+int frontOutput, rearOutput, motorOutput;
+int frontLeftSpeed, frontRightSpeed, rearLeftSpeed, rearRightSpeed;
+    
 
 // Init NeoPixel
 Adafruit_NeoPixel pixels(NEOPIXEL_COUNT, NEOPIXEL_PIN, NEO_GRB + NEO_KHZ800);
@@ -80,12 +73,7 @@ void init_steering()
   rear_servo.setPeriodHertz(50);
   front_servo.attach(SERVO_FRONT, frontServorange[0], frontServorange[1]);
   rear_servo.attach(SERVO_REAR, rearServorange[0], rearServorange[1]);
-  rear_servo.write(180);
-  front_servo.write(180);
-  delay(1000);
-  rear_servo.write(0);
-  front_servo.write(0);
-  delay(1000);
+  
   rear_servo.write(90);
   front_servo.write(90);
 }
@@ -120,7 +108,7 @@ void init_qtr()
   qtr.setSensorPins(SENSOR_PINS, SensorCount);
   qtr.setEmitterPins(EMITTER_ODD, EMITTER_EVEN);
 
-  bool calibrationSuccess = true;           
+  bool calibrationSuccess = true;
   for (uint16_t i = 0; i < 300; i++)
   {
     qtr.calibrate();
@@ -131,7 +119,7 @@ void init_qtr()
     if (cal_result < 300)
     {
       calibrationSuccess = false;
-      break;  
+      break;
     }
   }
 
@@ -147,7 +135,7 @@ void init_qtr()
   }
   else
   {
-    while (true)  // flash red light pernamently calibration failed
+    while (true) // flash red light pernamently calibration failed
     {
       set_color(255, 0, 0);
       delay(500);
@@ -173,7 +161,7 @@ void init_motors()
 void test_motors()
 {
   Serial.println("Testing motors");
-  
+
   for (int i = 0; i < 255; i++)
   {
     set_color(i, 0, i);
@@ -229,14 +217,12 @@ void test_sensor()
 void setup()
 {
   ESP32PWM::allocateTimer(0);
-	ESP32PWM::allocateTimer(1);
-	ESP32PWM::allocateTimer(2);
-	ESP32PWM::allocateTimer(3);
+  ESP32PWM::allocateTimer(1);
+  ESP32PWM::allocateTimer(2);
+  ESP32PWM::allocateTimer(3);
   Serial.begin(9600);
   set_color(255, 0, 0);
   init_motors();
-  
-  
 
 #ifdef TEST_MOTOR
   test_motors();
@@ -248,16 +234,14 @@ void setup()
   test_sensor();
 #endif
   init_steering();
-  
-  
- 
+
   delay(1000);
   set_color(255, 255, 0);
   init_qtr();
   Serial.println("Setup complete");
-  
+
   init_PID();
-  
+
   init_PID();
 }
 
@@ -275,9 +259,9 @@ void loop()
     Serial.print(Output);
 #endif
 
-    frontOutput = map(Output, PID_MIN, PID_MAX, 0, 180);
-    rearOutput = map(Output, PID_MIN, PID_MAX, 0, 180);  // fixed mapping bug
-    motorOutput = map(Output, PID_MIN, PID_MAX, 0, 255);
+    frontOutput = map(Output, PID_MIN, PID_MAX, 20, 160);
+    rearOutput = map(Output, PID_MIN, PID_MAX, 20, 160);
+    
 
 #ifndef WITHOUT_SERVO
 #ifdef DEBUG
@@ -285,19 +269,16 @@ void loop()
     Serial.print(frontOutput);
     Serial.print(" Rear: ");
     Serial.println(rearOutput);
+    set_color_by_position(Input);
 #endif
-    rear_servo.write(180-rearOutput);
-    front_servo.write( frontOutput);
-    
+    rear_servo.write(180 - rearOutput);
+    front_servo.write(frontOutput);
 #endif
 
-    diff_front = motorOutput * 0.5;
-    diff_rear = motorOutput;
-
-    frontLeftSpeed = constrain((int)(baseSpeed + diff_front), MinMaxFront[0], MinMaxFront[1]);
-    frontRightSpeed = constrain((int)(baseSpeed - diff_front), MinMaxFront[0], MinMaxFront[1]);
-    rearLeftSpeed = constrain((int)(baseSpeed + diff_rear), MinMaxRear[0], MinMaxRear[1]);
-    rearRightSpeed = constrain((int)(baseSpeed - diff_rear), MinMaxRear[0], MinMaxRear[1]);
+    frontLeftSpeed = constrain((int)(baseSpeed + Output), MinMaxFront[0], MinMaxFront[1]);
+    frontRightSpeed = constrain((int)(baseSpeed - Output), MinMaxFront[0], MinMaxFront[1]);
+    rearLeftSpeed = constrain((int)(baseSpeed + Output), MinMaxRear[0], MinMaxRear[1]);
+    rearRightSpeed = constrain((int)(baseSpeed - Output), MinMaxRear[0], MinMaxRear[1]);
 
 #ifndef WITHOUT_MOTOR
     analogWrite(MOTOR_FRONT_L, frontLeftSpeed);
