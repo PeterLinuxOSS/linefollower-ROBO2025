@@ -4,7 +4,7 @@
 #define MOTOR_REAR_R 37
 
 #define SERVO_FRONT 42
-#define SERVO_REAR 40
+#define SERVO_REAR 21
 
 #define NEOPIXEL_PIN 38
 

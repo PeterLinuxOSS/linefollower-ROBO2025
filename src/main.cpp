@@ -9,6 +9,16 @@
 // Init Servos
 Servo front_servo;
 Servo rear_servo;
+int frontOutput;
+int rearOutput;
+int motorOutput;
+float diff_front;
+float diff_rear;
+int frontLeftSpeed;
+int frontRightSpeed;
+int rearLeftSpeed;
+int rearRightSpeed;
+
 // Init PID controller
 volatile bool computeNow = false;
 float Setpoint, Input, Output;
@@ -265,9 +275,9 @@ void loop()
     Serial.print(Output);
 #endif
 
-    int frontOutput = map(Output, PID_MIN, PID_MAX, 0, 180);
-    int rearOutput = map(Output, PID_MIN, PID_MAX, 0, 180);  // fixed mapping bug
-    int motorOutput = map(Output, PID_MIN, PID_MAX, 0, 255);
+    frontOutput = map(Output, PID_MIN, PID_MAX, 0, 180);
+    rearOutput = map(Output, PID_MIN, PID_MAX, 0, 180);  // fixed mapping bug
+    motorOutput = map(Output, PID_MIN, PID_MAX, 0, 255);
 
 #ifndef WITHOUT_SERVO
 #ifdef DEBUG
@@ -276,18 +286,18 @@ void loop()
     Serial.print(" Rear: ");
     Serial.println(rearOutput);
 #endif
-    rear_servo.write(90);
+    rear_servo.write(180-rearOutput);
     front_servo.write( frontOutput);
     
 #endif
 
-    float diff_front = motorOutput * 0.5;
-    float diff_rear = motorOutput;
+    diff_front = motorOutput * 0.5;
+    diff_rear = motorOutput;
 
-    int frontLeftSpeed = constrain((int)(baseSpeed + diff_front), MinMaxFront[0], MinMaxFront[1]);
-    int frontRightSpeed = constrain((int)(baseSpeed - diff_front), MinMaxFront[0], MinMaxFront[1]);
-    int rearLeftSpeed = constrain((int)(baseSpeed + diff_rear), MinMaxRear[0], MinMaxRear[1]);
-    int rearRightSpeed = constrain((int)(baseSpeed - diff_rear), MinMaxRear[0], MinMaxRear[1]);
+    frontLeftSpeed = constrain((int)(baseSpeed + diff_front), MinMaxFront[0], MinMaxFront[1]);
+    frontRightSpeed = constrain((int)(baseSpeed - diff_front), MinMaxFront[0], MinMaxFront[1]);
+    rearLeftSpeed = constrain((int)(baseSpeed + diff_rear), MinMaxRear[0], MinMaxRear[1]);
+    rearRightSpeed = constrain((int)(baseSpeed - diff_rear), MinMaxRear[0], MinMaxRear[1]);
 
 #ifndef WITHOUT_MOTOR
     analogWrite(MOTOR_FRONT_L, frontLeftSpeed);
