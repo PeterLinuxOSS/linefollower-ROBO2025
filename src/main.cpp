@@ -259,8 +259,8 @@ void loop()
     Serial.print(Output);
 #endif
 
-    frontOutput = map(Output, PID_MIN, PID_MAX, 20, 160);
-    rearOutput = map(Output, PID_MIN, PID_MAX, 20, 160);
+    frontOutput = map(Output, PID_MIN, PID_MAX, MinMaxFrontAngle[0], MinMaxFrontAngle[1]);
+    rearOutput = map(Output, PID_MIN, PID_MAX, MinMaxRearAngle[0], MinMaxRearAngle[1]);
     
 
 #ifndef WITHOUT_SERVO
