@@ -183,20 +183,21 @@ void test_motors()
 void test_servos()
 {
   Serial.println("Testing servos");
+  
   while (true)
   {
     set_color(255, 0, 140);
-    for (int i = 0; i < 180; i++)
+    for (int i = rearServorange[0]; i <= rearServorange[1]; i += 10) // Adjust the range and step as needed
     {
-      front_servo.write(i);
-      rear_servo.write(i);
+      front_servo.writeMicroseconds(i);
+      rear_servo.writeMicroseconds(i);
       delay(10);
     }
     set_color(0, 0, 0);
-    for (int i = 180; i > 0; i--)
+    for (int i = rearServorange[0]; i >= rearServorange[1]; i -= 10) // Adjust the range and step as needed
     {
-      front_servo.write(i);
-      rear_servo.write(i);
+      front_servo.writeMicroseconds(i);
+      rear_servo.writeMicroseconds(i);
       delay(10);
     }
   }
@@ -259,8 +260,8 @@ void loop()
     Serial.print(Output);
 #endif
 
-    frontOutput = map(Output, PID_MIN, PID_MAX, MinMaxFrontAngle[0], MinMaxFrontAngle[1]);
-    rearOutput = map(Output, PID_MIN, PID_MAX, MinMaxRearAngle[0], MinMaxRearAngle[1]);
+    frontOutput = map(Output, PID_MIN, PID_MAX, frontServorange[0], frontServorange[1]);
+    rearOutput = map(Output, PID_MIN, PID_MAX, rearServorange[1], rearServorange[0]);
     
 
 #ifndef WITHOUT_SERVO
@@ -271,8 +272,8 @@ void loop()
     Serial.println(rearOutput);
     set_color_by_position(Input);
 #endif
-    rear_servo.write(180 - rearOutput);
-    front_servo.write(frontOutput);
+    rear_servo.writeMicroseconds(rearOutput);
+    front_servo.writeMicroseconds(frontOutput);
 #endif
 
     frontLeftSpeed = constrain((int)(baseSpeed + Output), MinMaxFront[0], MinMaxFront[1]);
