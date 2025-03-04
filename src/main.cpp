@@ -6,12 +6,16 @@
 #include <QTRSensors.h>
 #include "pins.h"
 #include "config.h"
+#include <math.h> // added for fabs
+#include <numeric>
+
 // Init Servos
 Servo front_servo;
 Servo rear_servo;
 // Init PID controller
 volatile bool computeNow = false;
 float Setpoint, Input, Output;
+unsigned long started;
 QuickPID myPID(
     &Input,
     &Output,
@@ -26,7 +30,6 @@ QuickPID myPID(
 
 int frontOutput, rearOutput, motorOutput;
 int frontLeftSpeed, frontRightSpeed, rearLeftSpeed, rearRightSpeed;
-    
 
 // Init NeoPixel
 Adafruit_NeoPixel pixels(NEOPIXEL_COUNT, NEOPIXEL_PIN, NEO_GRB + NEO_KHZ800);
@@ -73,7 +76,7 @@ void init_steering()
   rear_servo.setPeriodHertz(50);
   front_servo.attach(SERVO_FRONT, frontServorange[0], frontServorange[1]);
   rear_servo.attach(SERVO_REAR, rearServorange[0], rearServorange[1]);
-  
+
   rear_servo.write(90);
   front_servo.write(90);
 }
@@ -125,6 +128,22 @@ void init_qtr()
 
   if (calibrationSuccess)
   {
+    for (uint8_t i = 0; i < SensorCount; i++)
+    {
+      Serial.print(qtr.calibrationOn.minimum[i]);
+      Serial.print(' ');
+    }
+    Serial.println();
+
+    // print the calibration maximum values measured when emitters were on
+    for (uint8_t i = 0; i < SensorCount; i++)
+    {
+      Serial.print(qtr.calibrationOn.maximum[i]);
+      Serial.print(' ');
+    }
+    Serial.println();
+    Serial.println();
+
     for (int i = 0; i < 3; i++) // flash green light 3 times
     {
       set_color(0, 255, 0);
@@ -145,30 +164,33 @@ void init_qtr()
   }
 }
 
+// Modify init_motors to attach PWM channels instead of using analogWrite
 void init_motors()
 {
-  pinMode(MOTOR_FRONT_L, OUTPUT);
-  pinMode(MOTOR_FRONT_R, OUTPUT);
-  pinMode(MOTOR_REAR_L, OUTPUT);
-  pinMode(MOTOR_REAR_R, OUTPUT);
-
-  analogWrite(MOTOR_FRONT_L, 0);
-  analogWrite(MOTOR_FRONT_R, 0);
-  analogWrite(MOTOR_REAR_L, 0);
-  analogWrite(MOTOR_REAR_R, 0);
+  // Set up PWM channels for each motor
+  ESP32PWM::attachPin(MOTOR_FRONT_L, MOTOR_FRONT_L_CH, MOTOR_PWM_FREQ, MOTOR_PWM_RESOLUTION);
+  ESP32PWM::attachPin(MOTOR_FRONT_R, MOTOR_FRONT_R_CH, MOTOR_PWM_FREQ, MOTOR_PWM_RESOLUTION);
+  ESP32PWM::attachPin(MOTOR_REAR_L,  MOTOR_REAR_L_CH,  MOTOR_PWM_FREQ, MOTOR_PWM_RESOLUTION);
+  ESP32PWM::attachPin(MOTOR_REAR_R,  MOTOR_REAR_R_CH,  MOTOR_PWM_FREQ, MOTOR_PWM_RESOLUTION);
+  
+  // Initialize motors to 0 speed
+  ESP32PWM::setDuty(MOTOR_FRONT_L_CH, 0);
+  ESP32PWM::setDuty(MOTOR_FRONT_R_CH, 0);
+  ESP32PWM::setDuty(MOTOR_REAR_L_CH,  0);
+  ESP32PWM::setDuty(MOTOR_REAR_R_CH,  0);
 }
 
+// Modify test_motors to use ESP32PWM duty setting
 void test_motors()
 {
   Serial.println("Testing motors");
-
   for (int i = 0; i < 255; i++)
   {
     set_color(i, 0, i);
-    analogWrite(MOTOR_FRONT_L, i);
-    analogWrite(MOTOR_FRONT_R, i);
-    analogWrite(MOTOR_REAR_L, i);
-    analogWrite(MOTOR_REAR_R, i);
+    ESP32PWM::setDuty(MOTOR_FRONT_L_CH, i);
+    ESP32PWM::setDuty(MOTOR_FRONT_R_CH, i);
+    ESP32PWM::setDuty(MOTOR_REAR_L_CH, i);
+    ESP32PWM::setDuty(MOTOR_REAR_R_CH, i);
     delay(100);
   }
   while (true)
@@ -183,7 +205,7 @@ void test_motors()
 void test_servos()
 {
   Serial.println("Testing servos");
-  
+
   while (true)
   {
     set_color(255, 0, 140);
@@ -244,48 +266,87 @@ void setup()
   init_PID();
 
   init_PID();
+  started = millis();
 }
 
+bool isFinishLineDetected(const uint16_t *values, size_t count, uint16_t threshold)
+{
+    // Count the number of sensors detecting the line
+    size_t lineSensorCount = 0;
+    for (size_t i = 0; i < count; ++i)
+    {
+        if (values[i] > threshold)
+        {
+            lineSensorCount++;
+        }
+    }
+    // Consider the finish line detected if more than half the sensors detect it
+    return lineSensorCount > (count / 2);
+}
+
+// In loop, replace analogWrite with ESP32PWM::setDuty
 void loop()
 {
   if (computeNow)
   {
     Input = qtr.readLineBlack(sensorValues);
     myPID.Compute();
-
-#ifdef DEBUG
-    Serial.print("Input: ");
-    Serial.print(Input);
-    Serial.print(" Output: ");
-    Serial.print(Output);
-#endif
+    if (started + 5000 < millis())
+    {
+      if (isFinishLineDetected(sensorValues, SensorCount, 200))
+      {
+        ESP32PWM::setDuty(MOTOR_FRONT_L_CH, 0);
+        ESP32PWM::setDuty(MOTOR_FRONT_R_CH, 0);
+        ESP32PWM::setDuty(MOTOR_REAR_L_CH, 0);
+        ESP32PWM::setDuty(MOTOR_REAR_R_CH, 0);
+        rear_servo.writeMicroseconds(1500);
+        front_servo.writeMicroseconds(1500);
+        for (int i = 0; i < 3; i++) 
+        {
+          set_color(0, 0, 255);
+          delay(500);
+          set_color(0, 0, 0);
+          delay(500);
+        }
+      }
+    }
 
     frontOutput = map(Output, PID_MIN, PID_MAX, frontServorange[0], frontServorange[1]);
     rearOutput = map(Output, PID_MIN, PID_MAX, rearServorange[1], rearServorange[0]);
-    
 
 #ifndef WITHOUT_SERVO
-#ifdef DEBUG
-    Serial.print(" Front: ");
-    Serial.print(frontOutput);
-    Serial.print(" Rear: ");
-    Serial.println(rearOutput);
-    set_color_by_position(Input);
-#endif
     rear_servo.writeMicroseconds(rearOutput);
     front_servo.writeMicroseconds(frontOutput);
 #endif
 
-    frontLeftSpeed = constrain((int)(baseSpeed + Output), MinMaxFront[0], MinMaxFront[1]);
-    frontRightSpeed = constrain((int)(baseSpeed - Output), MinMaxFront[0], MinMaxFront[1]);
-    rearLeftSpeed = constrain((int)(baseSpeed + Output), MinMaxRear[0], MinMaxRear[1]);
-    rearRightSpeed = constrain((int)(baseSpeed - Output), MinMaxRear[0], MinMaxRear[1]);
+    if (fabs(Output) < 13)
+    {
+      if (straightStartTime == 0)
+      {
+        straightStartTime = millis();
+      }
+      else if (millis() - straightStartTime >= straightDuration)
+      {
+        frontLeftSpeed = 255;
+        frontRightSpeed = 255;
+        rearLeftSpeed = 255;
+        rearRightSpeed = 255;
+      }
+    }
+    else
+    {
+      straightStartTime = 0;
+      frontLeftSpeed = constrain((int)(baseSpeed + Output), MinMaxFront[0], MinMaxFront[1]);
+      frontRightSpeed = constrain((int)(baseSpeed - Output), MinMaxFront[0], MinMaxFront[1]);
+      rearLeftSpeed = constrain((int)(baseSpeed + Output), MinMaxRear[0], MinMaxRear[1]);
+      rearRightSpeed = constrain((int)(baseSpeed - Output), MinMaxRear[0], MinMaxRear[1]);
+    }
 
 #ifndef WITHOUT_MOTOR
-    analogWrite(MOTOR_FRONT_L, frontLeftSpeed);
-    analogWrite(MOTOR_FRONT_R, frontRightSpeed);
-    analogWrite(MOTOR_REAR_L, rearLeftSpeed);
-    analogWrite(MOTOR_REAR_R, rearRightSpeed);
+    ESP32PWM::setDuty(MOTOR_FRONT_L_CH, frontLeftSpeed);
+    ESP32PWM::setDuty(MOTOR_FRONT_R_CH, frontRightSpeed);
+    ESP32PWM::setDuty(MOTOR_REAR_L_CH,  rearLeftSpeed);
+    ESP32PWM::setDuty(MOTOR_REAR_R_CH,  rearRightSpeed);
 #endif
 
     computeNow = false;
