@@ -12,16 +12,10 @@
 // Init Servos
 Servo front_servo;
 Servo rear_servo;
-ESP32PWM pwm;
-// Init PWM instances for each motor
-ESP32PWM pwmFrontL;
-ESP32PWM pwmFrontR;
-ESP32PWM pwmRearL;
-ESP32PWM pwmRearR;
 // Init PID controller
 volatile bool computeNow = false;
 float Setpoint, Input, Output;
-unsigned long started;
+unsigned long started, nowtime;
 QuickPID myPID(
     &Input,
     &Output,
@@ -36,6 +30,7 @@ QuickPID myPID(
 
 int frontOutput, rearOutput, motorOutput;
 int frontLeftSpeed, frontRightSpeed, rearLeftSpeed, rearRightSpeed;
+int adjustedSpeed = 20;
 
 // Init NeoPixel
 Adafruit_NeoPixel pixels(NEOPIXEL_COUNT, NEOPIXEL_PIN, NEO_GRB + NEO_KHZ800);
@@ -54,7 +49,7 @@ void set_color(uint8_t r, uint8_t g, uint8_t b)
   pixels.setPixelColor(0, pixels.Color(r, g, b));
   pixels.show();
 }
-#ifndef MAIN
+
 void set_color_by_position(uint16_t position)
 {
   int deviation = (int)position - LINE_SENSOR_MIDPOINT;
@@ -75,7 +70,6 @@ void set_color_by_position(uint16_t position)
   }
   set_color(red, green, blue);
 }
-#endif
 
 void init_steering()
 {
@@ -171,34 +165,30 @@ void init_qtr()
   }
 }
 
-// Modify init_motors to attach PWM channels instead of using analogWrite
 void init_motors()
 {
-  
-  // Set up PWM channels for each motor using separate PWM instances
-  pwmFrontL.attachPin(MOTOR_FRONT_L, MOTOR_PWM_FREQ, MOTOR_PWM_RESOLUTION); // 1KHz 10 bits resolution
-  pwmFrontR.attachPin(MOTOR_FRONT_R, MOTOR_PWM_FREQ, MOTOR_PWM_RESOLUTION);
-  pwmRearL.attachPin(MOTOR_REAR_L, MOTOR_PWM_FREQ, MOTOR_PWM_RESOLUTION);
-  pwmRearR.attachPin(MOTOR_REAR_R, MOTOR_PWM_FREQ, MOTOR_PWM_RESOLUTION);
-  
-  // Initialize motors to 0 speed
-  pwmFrontL.write(0);
-  pwmFrontR.write(0);
-  pwmRearL.write(0);
-  pwmRearR.write(0);
-}
+  pinMode(MOTOR_FRONT_L, OUTPUT);
+  pinMode(MOTOR_FRONT_R, OUTPUT);
+  pinMode(MOTOR_REAR_L, OUTPUT);
+  pinMode(MOTOR_REAR_R, OUTPUT);
 
+  analogWrite(MOTOR_FRONT_L, 0);
+  analogWrite(MOTOR_FRONT_R, 0);
+  analogWrite(MOTOR_REAR_L, 0);
+  analogWrite(MOTOR_REAR_R, 0);
+}
 #ifdef TEST_MOTOR
 void test_motors()
 {
   Serial.println("Testing motors");
-  for (int i = 0; i < MOTOR_MAX_DUTY_CYCLE; i++)
+
+  for (int i = 0; i < 255; i++)
   {
     set_color(i, 0, i);
-    pwmFrontL.write(i);
-    pwmFrontR.write(i);
-    pwmRearL.write(i);
-    pwmRearR.write(i);
+    analogWrite(MOTOR_FRONT_L, i);
+    analogWrite(MOTOR_FRONT_R, i);
+    analogWrite(MOTOR_REAR_L, i);
+    analogWrite(MOTOR_REAR_R, i);
     delay(100);
   }
   while (true)
@@ -250,6 +240,12 @@ void test_sensor()
 }
 #endif
 
+void reset_timer()
+{
+  started = millis();
+  adjustedSpeed = 0;
+}
+
 void setup()
 {
   ESP32PWM::allocateTimer(0);
@@ -279,92 +275,109 @@ void setup()
   init_PID();
 
   init_PID();
-  started = millis();
+  reset_timer();
+  
 }
-#ifdef STOP_LINE
 
 bool isFinishLineDetected(const uint16_t *values, size_t count, uint16_t threshold)
 {
-    // Count the number of sensors detecting the line
-    size_t lineSensorCount = 0;
-    for (size_t i = 0; i < count; ++i)
+  // Count the number of sensors detecting the line
+  size_t lineSensorCount = 0;
+  for (size_t i = 0; i < count; ++i)
+  {
+    if (values[i] > threshold)
     {
-        if (values[i] > threshold)
-        {
-            lineSensorCount++;
-        }
+      lineSensorCount++;
     }
-    // Consider the finish line detected if more than half the sensors detect it
-    return lineSensorCount > (count / 2);
+  }
+  // Consider the finish line detected if more than half the sensors detect it
+  return lineSensorCount > (count / 2);
 }
-#endif
 
-// In loop, replace analogWrite with ESP32PWM::setDuty
 void loop()
 {
   if (computeNow)
   {
+
+    nowtime = millis();
     Input = qtr.readLineBlack(sensorValues);
     myPID.Compute();
-    
-#ifdef STOP_LINE
-    if (started + 5000 < millis())
+    if (started + 2000 > nowtime)
     {
+      if (adjustedSpeed < 100){
+        adjustedSpeed += 1;
+      }
+      
+    }
+    else if (started + 5000 < millis())
+    {
+      adjustedSpeed = baseSpeed;
       if (isFinishLineDetected(sensorValues, SensorCount, 200))
       {
-        pwmFrontL.write(0);
-        pwmFrontR.write(0);
-        pwmRearL.write(0);
-        pwmRearR.write(0);
+        analogWrite(MOTOR_FRONT_L, 0);
+        analogWrite(MOTOR_FRONT_R, 0);
+        analogWrite(MOTOR_REAR_L, 0);
+        analogWrite(MOTOR_REAR_R, 0);
         rear_servo.writeMicroseconds(1500);
         front_servo.writeMicroseconds(1500);
-        for (int i = 0; i < 3; i++) 
+        for (int i = 0; i < 10; i++)
         {
           set_color(0, 0, 255);
           delay(500);
           set_color(0, 0, 0);
           delay(500);
         }
+        reset_timer();
       }
+    
+    }else{
+      adjustedSpeed = baseSpeed;
     }
-#endif
 
     frontOutput = map(Output, PID_MIN, PID_MAX, frontServorange[0], frontServorange[1]);
     rearOutput = map(Output, PID_MIN, PID_MAX, rearServorange[1], rearServorange[0]);
 
 #ifndef WITHOUT_SERVO
+
     rear_servo.writeMicroseconds(rearOutput);
     front_servo.writeMicroseconds(frontOutput);
 #endif
-
-    if (fabs(Output) < 13)
+#ifdef FAST_SPEED
+    if (fabs(Output) < 13 && started + 2000 < nowtime)
     {
       if (straightStartTime == 0)
       {
-        straightStartTime = millis();
+        straightStartTime = nowtime;
       }
-      else if (millis() - straightStartTime >= straightDuration)
+      else if (nowtime - straightStartTime >= straightDuration)
       {
-        frontLeftSpeed = MOTOR_MAX_DUTY_CYCLE;
-        frontRightSpeed = MOTOR_MAX_DUTY_CYCLE;
-        rearLeftSpeed = MOTOR_MAX_DUTY_CYCLE;
-        rearRightSpeed = MOTOR_MAX_DUTY_CYCLE;
+        frontLeftSpeed = 255;
+        frontRightSpeed = 255;
+        rearLeftSpeed = 255;
+        rearRightSpeed = 255;
       }
     }
     else
     {
       straightStartTime = 0;
-      frontLeftSpeed = constrain((int)(baseSpeed + Output), MinMaxFront[0], MinMaxFront[1]);
-      frontRightSpeed = constrain((int)(baseSpeed - Output), MinMaxFront[0], MinMaxFront[1]);
-      rearLeftSpeed = constrain((int)(baseSpeed + Output), MinMaxRear[0], MinMaxRear[1]);
-      rearRightSpeed = constrain((int)(baseSpeed - Output), MinMaxRear[0], MinMaxRear[1]);
+
+      frontLeftSpeed = constrain((int)(adjustedSpeed + Output), MinMaxFront[0], MinMaxFront[1]);
+      frontRightSpeed = constrain((int)(adjustedSpeed - Output), MinMaxFront[0], MinMaxFront[1]);
+      rearLeftSpeed = constrain((int)(adjustedSpeed + Output), MinMaxRear[0], MinMaxRear[1]);
+      rearRightSpeed = constrain((int)(adjustedSpeed - Output), MinMaxRear[0], MinMaxRear[1]);
     }
+#else
+    frontLeftSpeed = constrain((int)(adjustedSpeed + Output), MinMaxFront[0], MinMaxFront[1]);
+    frontRightSpeed = constrain((int)(adjustedSpeed - Output), MinMaxFront[0], MinMaxFront[1]);
+    rearLeftSpeed = constrain((int)(adjustedSpeed + Output), MinMaxRear[0], MinMaxRear[1]);
+    rearRightSpeed = constrain((int)(adjustedSpeed - Output), MinMaxRear[0], MinMaxRear[1]);
+#endif
 
 #ifndef WITHOUT_MOTOR
-    pwmFrontL.write(frontLeftSpeed);
-    pwmFrontR.write(frontRightSpeed);
-    pwmRearL.write(rearLeftSpeed);
-    pwmRearR.write(rearRightSpeed);
+    analogWrite(MOTOR_FRONT_L, frontLeftSpeed);
+    analogWrite(MOTOR_FRONT_R, frontRightSpeed);
+    analogWrite(MOTOR_REAR_L, rearLeftSpeed);
+    analogWrite(MOTOR_REAR_R, rearRightSpeed);
 #endif
 
     computeNow = false;
