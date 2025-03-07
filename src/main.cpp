@@ -321,6 +321,7 @@ void loop()
     }
     else if (started + 5000 < millis())
     {
+#ifdef STOP_LINE
       adjustedSpeed = baseSpeed;
       if (isFinishLineDetected(sensorValues, SensorCount, 200))
       {
@@ -339,6 +340,7 @@ void loop()
         }
         reset_timer();
       }
+#endif
     }
     else
     {
