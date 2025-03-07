@@ -9,10 +9,11 @@
 #include <math.h> // added for fabs
 #include <numeric>
 
-// Init Servos
+// Initialize Servos
 Servo front_servo;
 Servo rear_servo;
-// Init PID controller
+
+// Initialize PID controller
 volatile bool computeNow = false;
 float Setpoint, Input, Output;
 unsigned long started, nowtime;
@@ -30,26 +31,30 @@ QuickPID myPID(
 
 int frontOutput, rearOutput, motorOutput;
 int frontLeftSpeed, frontRightSpeed, rearLeftSpeed, rearRightSpeed;
-int adjustedSpeed = 20;
+int adjustedSpeed = 0;
 
-// Init NeoPixel
+// Initialize NeoPixel
 Adafruit_NeoPixel pixels(NEOPIXEL_COUNT, NEOPIXEL_PIN, NEO_GRB + NEO_KHZ800);
 
-// Init QTR Sensor
+// Initialize QTR Sensor
 QTRSensors qtr;
 uint16_t sensorValues[SensorCount];
 
+// Function to set the computeNow flag
 void runPid()
 {
   computeNow = true;
 }
 
+// Function to set the color of the NeoPixel
 void set_color(uint8_t r, uint8_t g, uint8_t b)
 {
   pixels.setPixelColor(0, pixels.Color(r, g, b));
   pixels.show();
 }
 
+#ifdef DEBUG
+// Function to set the color of the NeoPixel based on the position
 void set_color_by_position(uint16_t position)
 {
   int deviation = (int)position - LINE_SENSOR_MIDPOINT;
@@ -70,7 +75,9 @@ void set_color_by_position(uint16_t position)
   }
   set_color(red, green, blue);
 }
+#endif
 
+// Function to initialize the steering servos
 void init_steering()
 {
   front_servo.setPeriodHertz(50);
@@ -82,6 +89,7 @@ void init_steering()
   front_servo.write(90);
 }
 
+// Function to initialize the PID controller
 void init_PID()
 {
   static int pid_state = 0;
@@ -96,7 +104,6 @@ void init_PID()
     pid_state = 1;
     return;
   case 1:
-
     Timer1.initialize(sampleTimeUs);
     Timer1.attachInterrupt(runPid);
     pid_state = 0;
@@ -105,10 +112,10 @@ void init_PID()
   }
 }
 
+// Function to initialize the QTR sensor
 void init_qtr()
 {
   qtr.setTypeRC();
-
   qtr.setSensorPins(SENSOR_PINS, SensorCount);
   qtr.setEmitterPins(EMITTER_ODD, EMITTER_EVEN);
 
@@ -136,7 +143,6 @@ void init_qtr()
     }
     Serial.println();
 
-    // print the calibration maximum values measured when emitters were on
     for (uint8_t i = 0; i < SensorCount; i++)
     {
       Serial.print(qtr.calibrationOn.maximum[i]);
@@ -155,7 +161,7 @@ void init_qtr()
   }
   else
   {
-    while (true) // flash red light pernamently calibration failed
+    while (true) // flash red light permanently if calibration failed
     {
       set_color(255, 0, 0);
       delay(500);
@@ -165,6 +171,7 @@ void init_qtr()
   }
 }
 
+// Function to initialize the motors
 void init_motors()
 {
   pinMode(MOTOR_FRONT_L, OUTPUT);
@@ -177,7 +184,9 @@ void init_motors()
   analogWrite(MOTOR_REAR_L, 0);
   analogWrite(MOTOR_REAR_R, 0);
 }
+
 #ifdef TEST_MOTOR
+// Function to test the motors
 void test_motors()
 {
   Serial.println("Testing motors");
@@ -202,6 +211,7 @@ void test_motors()
 #endif
 
 #ifdef TEST_SERVO
+// Function to test the servos
 void test_servos()
 {
   Serial.println("Testing servos");
@@ -227,6 +237,7 @@ void test_servos()
 #endif
 
 #ifdef TEST_SENSOR
+// Function to test the sensor
 void test_sensor()
 {
   Serial.println("Testing sensor");
@@ -240,12 +251,14 @@ void test_sensor()
 }
 #endif
 
+// Function to reset the timer
 void reset_timer()
 {
   started = millis();
-  adjustedSpeed = 0;
+  adjustedSpeed = 50;
 }
 
+// Setup function
 void setup()
 {
   ESP32PWM::allocateTimer(0);
@@ -276,9 +289,9 @@ void setup()
 
   init_PID();
   reset_timer();
-  
 }
 
+// Function to detect the finish line
 bool isFinishLineDetected(const uint16_t *values, size_t count, uint16_t threshold)
 {
   // Count the number of sensors detecting the line
@@ -294,20 +307,17 @@ bool isFinishLineDetected(const uint16_t *values, size_t count, uint16_t thresho
   return lineSensorCount > (count / 2);
 }
 
+// Main loop function
 void loop()
 {
   if (computeNow)
   {
-
     nowtime = millis();
     Input = qtr.readLineBlack(sensorValues);
     myPID.Compute();
     if (started + 2000 > nowtime)
     {
-      if (adjustedSpeed < 100){
-        adjustedSpeed += 1;
-      }
-      
+      adjustedSpeed += 10;
     }
     else if (started + 5000 < millis())
     {
@@ -329,8 +339,9 @@ void loop()
         }
         reset_timer();
       }
-    
-    }else{
+    }
+    else
+    {
       adjustedSpeed = baseSpeed;
     }
 
@@ -338,12 +349,12 @@ void loop()
     rearOutput = map(Output, PID_MIN, PID_MAX, rearServorange[1], rearServorange[0]);
 
 #ifndef WITHOUT_SERVO
-
     rear_servo.writeMicroseconds(rearOutput);
     front_servo.writeMicroseconds(frontOutput);
 #endif
+
 #ifdef FAST_SPEED
-    if (fabs(Output) < 13 && started + 2000 < nowtime)
+    if (fabs(Output) < 13)
     {
       if (straightStartTime == 0)
       {
