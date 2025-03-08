@@ -312,16 +312,19 @@ void loop()
 {
   if (computeNow)
   {
+
     nowtime = millis();
     Input = qtr.readLineBlack(sensorValues);
     myPID.Compute();
     if (started + 2000 > nowtime)
     {
-      adjustedSpeed += 10;
+      if (adjustedSpeed < 100){
+        adjustedSpeed += 1;
+      }
+      
     }
     else if (started + 5000 < millis())
     {
-#ifdef STOP_LINE
       adjustedSpeed = baseSpeed;
       if (isFinishLineDetected(sensorValues, SensorCount, 200))
       {
@@ -340,10 +343,8 @@ void loop()
         }
         reset_timer();
       }
-#endif
-    }
-    else
-    {
+    
+    }else{
       adjustedSpeed = baseSpeed;
     }
 
@@ -351,12 +352,12 @@ void loop()
     rearOutput = map(Output, PID_MIN, PID_MAX, rearServorange[1], rearServorange[0]);
 
 #ifndef WITHOUT_SERVO
+
     rear_servo.writeMicroseconds(rearOutput);
     front_servo.writeMicroseconds(frontOutput);
 #endif
-
 #ifdef FAST_SPEED
-    if (fabs(Output) < 13)
+    if (fabs(Output) < 13 && started + 2000 < nowtime)
     {
       if (straightStartTime == 0)
       {
@@ -380,6 +381,7 @@ void loop()
       rearRightSpeed = constrain((int)(adjustedSpeed - Output), MinMaxRear[0], MinMaxRear[1]);
     }
 #else
+    
     frontLeftSpeed = constrain((int)(adjustedSpeed + Output), MinMaxFront[0], MinMaxFront[1]);
     frontRightSpeed = constrain((int)(adjustedSpeed - Output), MinMaxFront[0], MinMaxFront[1]);
     rearLeftSpeed = constrain((int)(adjustedSpeed + Output), MinMaxRear[0], MinMaxRear[1]);
