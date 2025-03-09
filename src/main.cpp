@@ -47,9 +47,12 @@ void runPid()
 }
 
 // Function to set the color of the NeoPixel
-void set_color(uint8_t r, uint8_t g, uint8_t b)
+void set_color(uint8_t r, uint8_t g, uint8_t b, std::initializer_list<uint16_t> positions = {0})
 {
-  pixels.setPixelColor(0, pixels.Color(r, g, b));
+  for (auto pos : positions)
+  {
+    pixels.setPixelColor(pos, pixels.Color(r, g, b));
+  }
   pixels.show();
 }
 
@@ -258,6 +261,12 @@ void reset_timer()
   adjustedSpeed = 50;
 }
 
+void setup_led(){
+  set_color(255,255,255, {1, 2, 3, 4, 5, 6, 7, 8, 9});
+  set_color(246,238,3,{10,11});
+
+}
+
 // Setup function
 void setup()
 {
@@ -289,6 +298,8 @@ void setup()
 
   init_PID();
   reset_timer();
+  setup_led();
+
 }
 
 // Function to detect the finish line
@@ -306,6 +317,31 @@ bool isFinishLineDetected(const uint16_t *values, size_t count, uint16_t thresho
   // Consider the finish line detected if more than half the sensors detect it
   return lineSensorCount > (count / 2);
 }
+
+
+void rainbow(int wait) {
+  // Hue of first pixel runs 3 complete loops through the color wheel.
+  // Color wheel has a range of 65536 but it's OK if we roll over, so
+  // just count from 0 to 3*65536. Adding 256 to firstPixelHue each time
+  // means we'll make 3*65536/256 = 768 passes through this outer loop:
+  for(long firstPixelHue = 0; firstPixelHue < 3*65536; firstPixelHue += 256) {
+    for(int i=13; i<pixels.numPixels(); i++) { // For each pixel in strip...
+      // Offset pixel hue by an amount to make one full revolution of the
+      // color wheel (range of 65536) along the length of the strip
+      // (strip.numPixels() steps):
+      int pixelHue = firstPixelHue + (i * 65536L / pixels.numPixels());
+      // strip.ColorHSV() can take 1 or 3 arguments: a hue (0 to 65535) or
+      // optionally add saturation and value (brightness) (each 0 to 255).
+      // Here we're using just the single-argument hue variant. The result
+      // is passed through strip.gamma32() to provide 'truer' colors
+      // before assigning to each pixel:
+      pixels.setPixelColor(i, pixels.gamma32(pixels.ColorHSV(pixelHue)));
+    }
+    pixels.show(); // Update strip with new contents
+    delay(wait);  // Pause for a moment
+  }
+}
+
 
 // Main loop function
 void loop()
@@ -398,5 +434,8 @@ void loop()
 
     computeNow = false;
   }
+#else if DESIGN
+  rainbow(100);
 #endif
+  
 }

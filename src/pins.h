@@ -8,6 +8,6 @@
 
 #define NEOPIXEL_PIN 38
 
-static const uint8_t SENSOR_PINS[] = {4, 5, 6, 7, 15, 16, 17, 18, 46, 9, 10, 11, 12, 13, 14, 45};
+const uint8_t SENSOR_PINS[] = {4, 5, 6, 7, 15, 16, 17, 18, 46, 9, 10, 11, 12, 13, 14, 45};
 #define EMITTER_ODD 40
 #define EMITTER_EVEN 41
