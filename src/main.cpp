@@ -315,7 +315,7 @@ void loop()
   {
 
     nowtime = millis();
-    Input = qtr.readLineBlack(sensorValues);
+    Input = constrain(qtr.readLineBlack(sensorValues), 0, 15000);
     myPID.Compute();
     if (started + 2000 > nowtime)
     {
