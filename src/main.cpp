@@ -310,6 +310,7 @@ bool isFinishLineDetected(const uint16_t *values, size_t count, uint16_t thresho
 // Main loop function
 void loop()
 {
+#ifdef MAIN
   if (computeNow)
   {
 
@@ -397,4 +398,5 @@ void loop()
 
     computeNow = false;
   }
+#endif
 }
