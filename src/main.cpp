@@ -262,14 +262,15 @@ void reset_timer()
 }
 
 void setup_led(){
-  set_color(255,255,255, {1, 2, 3, 4, 5, 6, 7, 8, 9});
-  set_color(246,238,3,{10,11});
+  set_color(127,127,127, {0,1, 2, 3, 4, 5, 6, 7, 8, 9,10,11,12,13,14,15,16,17,18,19});
+  set_color(246,238,3,{20,21});
 
 }
 
 // Setup function
 void setup()
 {
+  
   ESP32PWM::allocateTimer(0);
   ESP32PWM::allocateTimer(1);
   ESP32PWM::allocateTimer(2);
@@ -278,6 +279,7 @@ void setup()
   set_color(255, 0, 0);
   init_motors();
 
+#ifndef DESIGN
 #ifdef TEST_MOTOR
   test_motors();
 #elif TEST_SERVO
@@ -298,6 +300,7 @@ void setup()
 
   init_PID();
   reset_timer();
+#endif
   setup_led();
 
 }
@@ -319,29 +322,13 @@ bool isFinishLineDetected(const uint16_t *values, size_t count, uint16_t thresho
 }
 
 
-void rainbow(int wait) {
-  // Hue of first pixel runs 3 complete loops through the color wheel.
-  // Color wheel has a range of 65536 but it's OK if we roll over, so
-  // just count from 0 to 3*65536. Adding 256 to firstPixelHue each time
-  // means we'll make 3*65536/256 = 768 passes through this outer loop:
-  for(long firstPixelHue = 0; firstPixelHue < 3*65536; firstPixelHue += 256) {
-    for(int i=13; i<pixels.numPixels(); i++) { // For each pixel in strip...
-      // Offset pixel hue by an amount to make one full revolution of the
-      // color wheel (range of 65536) along the length of the strip
-      // (strip.numPixels() steps):
-      int pixelHue = firstPixelHue + (i * 65536L / pixels.numPixels());
-      // strip.ColorHSV() can take 1 or 3 arguments: a hue (0 to 65535) or
-      // optionally add saturation and value (brightness) (each 0 to 255).
-      // Here we're using just the single-argument hue variant. The result
-      // is passed through strip.gamma32() to provide 'truer' colors
-      // before assigning to each pixel:
-      pixels.setPixelColor(i, pixels.gamma32(pixels.ColorHSV(pixelHue)));
-    }
-    pixels.show(); // Update strip with new contents
-    delay(wait);  // Pause for a moment
+void colorWipe(uint32_t color, int wait) {
+  for(int i=0; i<40; i++) { // For each pixel in strip...
+    pixels.setPixelColor(i, color);         //  Set pixel's color (in RAM)
+    pixels.show();                          //  Update strip to match
+    delay(wait);                           //  Pause for a moment
   }
 }
-
 
 // Main loop function
 void loop()
@@ -434,8 +421,10 @@ void loop()
 
     computeNow = false;
   }
-#else if DESIGN
-  rainbow(100);
+#elif DESIGN
+  colorWipe(pixels.Color(0, 0, 140), 50); // Red
+  colorWipe(pixels.Color(0, 140, 0), 50); // Red
+  colorWipe(pixels.Color(140, 0, 0), 50); // Red
 #endif
   
 }
