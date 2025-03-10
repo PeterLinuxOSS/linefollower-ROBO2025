@@ -11,7 +11,11 @@ const uint8_t SensorCount = 16; // number of sensors
 
 // Motor settings
 const int baseSpeed = 100;            // base speed of the motors
+const int baseSpeed = 100;            // base speed of the motors
 const int MinMaxFront[2] = {0, MAX_SPEED}; // minimum and maximum speed values for the front motors
+const int MinMaxRear[2] = {20, 180};  // minimum and maximum speed values for the rear motors
+const int frontServorange[2] = {1000, 2000};
+const int rearServorange[2] = {1100, 1900};
 const int MinMaxRear[2] = {20, 180};  // minimum and maximum speed values for the rear motors
 const int frontServorange[2] = {1000, 2000};
 const int rearServorange[2] = {1100, 1900};

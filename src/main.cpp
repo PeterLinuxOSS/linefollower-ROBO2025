@@ -264,12 +264,15 @@ void reset_timer()
 void setup_led(){
   set_color(127,127,127, {0,1, 2, 3, 4, 5, 6, 7, 8, 9,10,11,12,13,14,15,16,17,18,19});
   set_color(246,238,3,{20,21});
+  set_color(127,127,127, {0,1, 2, 3, 4, 5, 6, 7, 8, 9,10,11,12,13,14,15,16,17,18,19});
+  set_color(246,238,3,{20,21});
 
 }
 
 // Setup function
 void setup()
 {
+  
   
   ESP32PWM::allocateTimer(0);
   ESP32PWM::allocateTimer(1);
@@ -279,6 +282,7 @@ void setup()
   set_color(255, 0, 0);
   init_motors();
 
+#ifndef DESIGN
 #ifndef DESIGN
 #ifdef TEST_MOTOR
   test_motors();
@@ -300,6 +304,7 @@ void setup()
 
   init_PID();
   reset_timer();
+#endif
 #endif
   setup_led();
 
