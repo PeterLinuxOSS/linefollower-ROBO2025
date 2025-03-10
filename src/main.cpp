@@ -323,7 +323,7 @@ bool isFinishLineDetected(const uint16_t *values, size_t count, uint16_t thresho
 
 
 void colorWipe(uint32_t color, int wait) {
-  for(int i=0; i<40; i++) { // For each pixel in strip...
+  for(int i=20; i<36; i++) { // For each pixel in strip...
     pixels.setPixelColor(i, color);         //  Set pixel's color (in RAM)
     pixels.show();                          //  Update strip to match
     delay(wait);                           //  Pause for a moment
@@ -422,9 +422,10 @@ void loop()
     computeNow = false;
   }
 #elif DESIGN
-  colorWipe(pixels.Color(0, 0, 140), 50); // Red
-  colorWipe(pixels.Color(0, 140, 0), 50); // Red
-  colorWipe(pixels.Color(140, 0, 0), 50); // Red
+  set_color(140,140,140, {0,1, 2, 3, 4, 5, 6, 7, 8, 9,10,11,12,13,14,15,16,17,18,19});
+  colorWipe(pixels.Color(0, 0, 140), 20); // Blue
+  colorWipe(pixels.Color(0, 140, 0), 20); // Green
+  colorWipe(pixels.Color(140, 0, 0), 20); // Red
 #endif
   
 }

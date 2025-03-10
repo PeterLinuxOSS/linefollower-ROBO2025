@@ -1,5 +1,5 @@
 // Define neopixel count
-#define NEOPIXEL_COUNT 30
+#define NEOPIXEL_COUNT 36
 
 // Define the PID constants
 #define PID_MIN -255
