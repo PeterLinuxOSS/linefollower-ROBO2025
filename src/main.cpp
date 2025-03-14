@@ -262,6 +262,8 @@ void reset_timer()
 }
 
 void setup_led(){
+  pixels.begin();
+  pixels.clear();
   set_color(20,20,20, {0,1, 2, 3, 4, 5, 6, 7, 8, 9,10,11,12,13,14,15,16,17,18,19});
   set_color(246,238,3,{20,21});
   
@@ -271,7 +273,7 @@ void setup_led(){
 // Setup function
 void setup()
 {
-  
+  //tests
   
   ESP32PWM::allocateTimer(0);
   ESP32PWM::allocateTimer(1);
@@ -306,6 +308,7 @@ void setup()
 #endif
 
   setup_led();
+  
 
 }
 

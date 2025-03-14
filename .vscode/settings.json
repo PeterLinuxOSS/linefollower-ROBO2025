@@ -9,5 +9,6 @@
         "string_view": "cpp",
         "initializer_list": "cpp",
         "cmath": "cpp"
-    }
+    },
+    "platformio.build_flags": "--jobs 8"
 }
