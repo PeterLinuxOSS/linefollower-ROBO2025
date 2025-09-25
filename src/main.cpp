@@ -32,6 +32,8 @@ QuickPID myPID(
 int frontOutput, rearOutput, motorOutput;
 int frontLeftSpeed, frontRightSpeed, rearLeftSpeed, rearRightSpeed;
 int adjustedSpeed = 0;
+int straightStartTime = 0;
+const int straightDuration = 1000; // Duration to maintain high speed on straight paths (
 
 // Initialize NeoPixel
 Adafruit_NeoPixel pixels(NEOPIXEL_COUNT, NEOPIXEL_PIN, NEO_GRB + NEO_KHZ800);
