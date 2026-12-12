@@ -88,9 +88,6 @@ pio device monitor -b 9600
 
 Tuning lives in `src/config.h` (`Kp`, `Ki`, `Kd`, `baseSpeed`, servo ranges).
 
-> ⚠️ The last commit defines `straightStartTime` / `straightDuration` in both
-> `config.h` and `main.cpp` with different types, so the build fails.
-> Delete one pair (`main.cpp` uses 1000 ms, `config.h` 500 ms) before building.
 
 ## Order the PCB
 

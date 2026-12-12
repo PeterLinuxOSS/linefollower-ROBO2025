@@ -40,8 +40,8 @@ custom 58 × 110 mm 2-layer PCB designed in EasyEDA Pro.
 Known mismatch: `src/pins.h` uses emitters 40/41 and rear servo 21.
 Do not "fix" either side without asking the owner; the race robot had hand wiring.
 
-Known build issue (commit 507ee7b): `straightStartTime` and `straightDuration` are defined in both
-`src/config.h` (500 ms) and `src/main.cpp` (1000 ms) with different types → compile error.
+Build: `main` and `main_fast_speed` compile (checked 2026-12-12; flash ~370 kB, RAM ~23 kB).
+The straight-line boost uses `straightDuration` = 500 ms from `src/config.h`.
 
 ## Media (docs/img/)
 
