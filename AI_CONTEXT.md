@@ -48,6 +48,9 @@ The straight-line boost uses `straightDuration` = 500 ms from `src/config.h`.
 | File | Shows | Real or render |
 |---|---|---|
 | `robot-pilsen-2025.jpg` | finished robot held at the competition | real photo |
+| `photo-2025-robot-23.jpg` | robot #23 in hand, PCB and wiring visible, badge ROBO-VEHICLE-PILSEN 2025 | real photo |
+| `photo-2025-soldering.jpg` | soldering at the team table, card #23 Peter Rigo / Martin Jucha | real photo |
+| `photo-2025-pit.jpg` | tuning the robot, laptop with PlatformIO upload | real photo |
 | `pcb-360.gif`, `pcb-360.mp4` | 6 s orbit of the assembled PCB | 3D render (EasyEDA model + Gerber texture) |
 | `pcb-3d.png`, `pcb-3d-top.png`, `pcb-3d-bottom.png` | assembled PCB stills | 3D render |
 | `pcb-top.png`, `pcb-bottom.png` | copper, mask, silkscreen | flat render from Gerber |
@@ -61,3 +64,6 @@ a separate sensor bar on a ribbon cable and extra wiring not shown in the render
 
 - Do not claim a battery voltage or speed record – neither is documented.
 - Do not invent team members or results; only the start number and event are known.
+
+Competition: robot #23, team Peter Rigo + Martin Jucha, SPŠ techniky a dizajnu Poprad. Result unknown – do not claim a placing.
+Predecessor: https://github.com/PeterLinuxOSS/robo2024-linefollower (ROBO 2024, robots #11 and #15).

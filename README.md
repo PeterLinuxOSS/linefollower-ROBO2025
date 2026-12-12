@@ -12,6 +12,16 @@ This repo holds both halves of the project:
 |---|---|---|
 | ![robot](docs/img/robot-pilsen-2025.jpg) | ![top](docs/img/pcb-top.png) | ![bottom](docs/img/pcb-bottom.png) |
 
+### At the competition
+
+Robot **#23** – Peter Rigo, Martin Jucha (SPŠ techniky a dizajnu Poprad).
+
+| The robot (#23) | Last-minute soldering | Tuning in the pit |
+|---|---|---|
+| ![robot #23](docs/img/photo-2025-robot-23.jpg) | ![soldering](docs/img/photo-2025-soldering.jpg) | ![pit](docs/img/photo-2025-pit.jpg) |
+
+Predecessor: [robo2024-linefollower](https://github.com/PeterLinuxOSS/robo2024-linefollower) (ROBO 2024).
+
 ## How it works
 
 ```
