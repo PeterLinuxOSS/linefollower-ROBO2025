@@ -1,6 +1,7 @@
 # AI_CONTEXT – linefollower-ROBO2025
 
 Compact, verified facts for AI assistants and for the project web page.
+OSHWLab page: https://oshwlab.com/rigopeter11/linefollower-jucha
 Source of truth: `hardware/easyeda/*.enet` (netlist), `src/`, `platformio.ini`.
 Last checked: 2026-12-12.
 

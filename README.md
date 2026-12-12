@@ -4,7 +4,7 @@ Line-following robot built for the **ROBO-VEHICLE Pilsen 2025** competition.
 This repo holds both halves of the project:
 
 - **Firmware** – PlatformIO / Arduino for the ESP32-S3 (`src/`)
-- **Hardware** – the main PCB, exported from EasyEDA Pro (`hardware/`)
+- **Hardware** – the main PCB, exported from EasyEDA Pro (`hardware/`), also on [OSHWLab](https://oshwlab.com/rigopeter11/linefollower-jucha)
 
 ![PCB 360° render](docs/img/pcb-360.gif)
 
@@ -99,7 +99,7 @@ Tuning lives in `src/config.h` (`Kp`, `Ki`, `Kd`, `baseSpeed`, servo ranges).
 3. Parts: see `hardware/fabrication/BOM.tsv`. All through-hole except the SMA diodes –
    easy to hand-solder.
 
-The EasyEDA project is also published on OSHWLab (see link in the repo description).
+The EasyEDA project is also on OSHWLab: <https://oshwlab.com/rigopeter11/linefollower-jucha> (open it in the editor, clone, or order).
 
 ## Author
 

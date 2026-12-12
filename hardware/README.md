@@ -1,8 +1,8 @@
 # Hardware – main PCB
 
 Exported from EasyEDA Pro 4.1 on 2026-12-12.
-Source project in EasyEDA: `LineFollower-jucha` (personal workspace of `rigopeter11`),
-published as `linefollower-ROBO2025`.
+EasyEDA project: `linefollower-ROBO2025` (formerly `LineFollower-jucha`, user `rigopeter11`).
+OSHWLab: <https://oshwlab.com/rigopeter11/linefollower-jucha>
 
 | Render | Top copper / silk | Bottom copper |
 |---|---|---|

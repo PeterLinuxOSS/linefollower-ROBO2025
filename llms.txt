@@ -7,6 +7,9 @@
 - [README.md](README.md): overview, build and flash
 - [hardware/README.md](hardware/README.md): PCB details, power, pin map, firmware vs PCB
 
+## Links
+- [OSHWLab project](https://oshwlab.com/rigopeter11/linefollower-jucha): EasyEDA project, open in the online editor
+
 ## Source
 - [src/main.cpp](src/main.cpp): firmware
 - [src/pins.h](src/pins.h): pin definitions
