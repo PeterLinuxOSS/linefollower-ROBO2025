@@ -1,0 +1,14 @@
+# linefollower-ROBO2025
+
+> Line-following robot for ROBO-VEHICLE Pilsen 2025: ESP32-S3, 16 IR sensors, PID, 4 motors, front+rear steering servos, custom EasyEDA PCB.
+
+## Docs
+- [AI_CONTEXT.md](AI_CONTEXT.md): verified facts, pin map, media list, what not to claim
+- [README.md](README.md): overview, build and flash
+- [hardware/README.md](hardware/README.md): PCB details, power, pin map, firmware vs PCB
+
+## Source
+- [src/main.cpp](src/main.cpp): firmware
+- [src/pins.h](src/pins.h): pin definitions
+- [src/config.h](src/config.h): PID and speed tuning
+- [hardware/easyeda/linefollower-ROBO2025-netlist.enet](hardware/easyeda/linefollower-ROBO2025-netlist.enet): netlist

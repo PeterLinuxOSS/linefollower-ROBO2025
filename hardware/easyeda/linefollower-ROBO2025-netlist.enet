@@ -1,0 +1,2447 @@
+{
+  "version": "2.0.0",
+  "projectId": "376cd871ae6f4e91b5f91d88aa33b579",
+  "components": {
+    "gge1": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e1",
+        "Designator": "12V_TO_5V",
+        "Add into BOM": "yes",
+        "Manufacturer Part": "Mini360",
+        "Supplier Part": "",
+        "Supplier": "",
+        "link": "http://ali.pub/399f0z",
+        "Name": "Mini360",
+        "_": "3",
+        "Description": "",
+        "Unique ID": "gge1",
+        "3D Model": "8c585f473ce646759a0523756bcc6e0b|user",
+        "3D Model Title": "dsn-mini-360",
+        "3D Model Transform": "458.66047579413606,708.6599858048738,473.62108000000006,90,0,0,358.26772,-232.28346,-196.85039",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e340",
+        "DeviceName": "MINI360BUCK",
+        "FootprintName": "MINI360BUCK",
+        "Device": "5f1a1dcc2e9f4bd4ac10841a1a6ee152",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VCC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "+5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge9": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e3",
+        "Designator": "ESP32",
+        "Add into BOM": "no",
+        "Name": "",
+        "3D Model": "d1bfe8d2492046658a9f75d9c15d35b5|user",
+        "3D Model Title": "ESP32-S3-DEVKITC-1-N8R2",
+        "3D Model Transform": "999.9979755092556,527.1642897500794,2741.7267499999994,0,90,0,448.8189,303.14961,0",
+        "Description": "",
+        "Unique ID": "gge9",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e1319",
+        "DeviceName": "ESP32-S3-DevKitC-1",
+        "FootprintName": "ESP32-S3-DEVKITC-1U",
+        "Device": "719b6a3390764be6a021534c7d3fcb64",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator",
+        "Device"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "+3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "+3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "P1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "P2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "P3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "P4",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "P5",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "9": {
+          "name": "",
+          "number": "9",
+          "net": "P6",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "10": {
+          "name": "",
+          "number": "10",
+          "net": "P7",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "11": {
+          "name": "",
+          "number": "11",
+          "net": "P8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "12": {
+          "name": "",
+          "number": "12",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "13": {
+          "name": "",
+          "number": "13",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "14": {
+          "name": "",
+          "number": "14",
+          "net": "P9",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "15": {
+          "name": "",
+          "number": "15",
+          "net": "P10",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "16": {
+          "name": "",
+          "number": "16",
+          "net": "P11",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "17": {
+          "name": "",
+          "number": "17",
+          "net": "P12",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "18": {
+          "name": "",
+          "number": "18",
+          "net": "P13",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "19": {
+          "name": "",
+          "number": "19",
+          "net": "P14",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "20": {
+          "name": "",
+          "number": "20",
+          "net": "P15",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "21": {
+          "name": "",
+          "number": "21",
+          "net": "$1N1615",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "22": {
+          "name": "",
+          "number": "22",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "23": {
+          "name": "",
+          "number": "23",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "24": {
+          "name": "",
+          "number": "24",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "25": {
+          "name": "",
+          "number": "25",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "26": {
+          "name": "",
+          "number": "26",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "27": {
+          "name": "",
+          "number": "27",
+          "net": "LED2P2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "28": {
+          "name": "",
+          "number": "28",
+          "net": "MOTORIO1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "29": {
+          "name": "",
+          "number": "29",
+          "net": "LED2P1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "30": {
+          "name": "",
+          "number": "30",
+          "net": "P16",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "31": {
+          "name": "",
+          "number": "31",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "32": {
+          "name": "",
+          "number": "32",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "33": {
+          "name": "",
+          "number": "33",
+          "net": "MOTORIO4",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "34": {
+          "name": "",
+          "number": "34",
+          "net": "MOTORIO3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "35": {
+          "name": "",
+          "number": "35",
+          "net": "ARGB1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "36": {
+          "name": "",
+          "number": "36",
+          "net": "MOTORIO2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "37": {
+          "name": "",
+          "number": "37",
+          "net": "SERVO2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "38": {
+          "name": "",
+          "number": "38",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "39": {
+          "name": "",
+          "number": "39",
+          "net": "SERVO1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "40": {
+          "name": "",
+          "number": "40",
+          "net": "ODD",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "41": {
+          "name": "",
+          "number": "41",
+          "net": "EVN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "42": {
+          "name": "",
+          "number": "42",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "43": {
+          "name": "",
+          "number": "43",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "44": {
+          "name": "",
+          "number": "44",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge17": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e4",
+        "Designator": "ARGBLED",
+        "LCSC Part Name": "间距:2.54mm 1x3P 直插 方针",
+        "Supplier Part": "C2937625",
+        "Manufacturer": "XFCN(兴飞)",
+        "Manufacturer Part": "ARGB LED",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200309/C492402_8335C3D49C4E4C618838D59BB1D024C1.pdf",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "af4b4ddffc754c809db3fbd10e5ce24c",
+        "3D Model Title": "HDR-TH_3P-P2.54-M-LI-1X3P",
+        "3D Model Transform": "299.9994,100,0,0,0,0,0,0,-118.11",
+        "Pin Structure": "1x3P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "Square Pins",
+        "Mounting Type": "Straight",
+        "Number of Rows": "Plugin",
+        "Number of Pins": "3P",
+        "Current Rating (Max)": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Operating Temperature Range": "-40℃~+105℃",
+        "Color": "Black",
+        "Name": "ARGB LED",
+        "Description": "Pin Structure:1x3P Pitch:2.54mm Row Spacing:- Circluar Pins/Square Pins:Square Pins Mounting Type:Straight Number of Rows:Plugin Number of Pins:3P Current Rating (Max):3A Voltage Rating (Max):250V Length of Mating Pin:6mm Insulation Height:2.5mm Length of",
+        "Unique ID": "gge17",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e4274",
+        "DeviceName": "PZ254V-11-03P",
+        "FootprintName": "HDR-TH_3P-P2.54-V-M",
+        "Device": "3bce4fd2f0184b81a1d996844bd6f826",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "+5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "ARGB1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge14": {
+      "props": {
+        "Footprint": "68d020c9cb70422e97678731316b6c41",
+        "Designator": "D6",
+        "Add into BOM": "yes",
+        "Supplier Footprint": "DO-41",
+        "3D Model": "b34db677f6b245b3a34335248e53f22a|user",
+        "3D Model Title": "Diode SMA",
+        "3D Model Transform": "207.8736082601547,114.96040300369262,94.95201794624327,0,0,0,0,0,0",
+        "Description": "",
+        "Name": "",
+        "Unique ID": "gge14",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e3488",
+        "DeviceName": "1N4007",
+        "FootprintName": "SMA_L4.3-W2.6-LS5.2-RD",
+        "Device": "d1e8403d434649f29fa995216e5ae824",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VCC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTOR1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge19": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e6",
+        "Designator": "Button2",
+        "LCSC Part Name": "间距:2.54mm 1x3P 直插 方针",
+        "Supplier Part": "C2937625",
+        "Manufacturer": "XFCN(兴飞)",
+        "Manufacturer Part": "PZ254V-11-03P",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200309/C492402_8335C3D49C4E4C618838D59BB1D024C1.pdf",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "af4b4ddffc754c809db3fbd10e5ce24c",
+        "3D Model Title": "HDR-TH_3P-P2.54-M-LI-1X3P",
+        "3D Model Transform": "299.9994,100,0,0,0,0,0,0,-118.11",
+        "Pin Structure": "1x3P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "Square Pins",
+        "Mounting Type": "Straight",
+        "Number of Rows": "Plugin",
+        "Number of Pins": "3P",
+        "Current Rating (Max)": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Operating Temperature Range": "-40℃~+105℃",
+        "Color": "Black",
+        "Name": "Button 2",
+        "Description": "Pin Structure:1x3P Pitch:2.54mm Row Spacing:- Circluar Pins/Square Pins:Square Pins Mounting Type:Straight Number of Rows:Plugin Number of Pins:3P Current Rating (Max):3A Voltage Rating (Max):250V Length of Mating Pin:6mm Insulation Height:2.5mm Length of",
+        "Unique ID": "gge19",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e7459",
+        "DeviceName": "PZ254V-11-03P",
+        "FootprintName": "HDR-TH_3P-P2.54-V-M",
+        "Device": "3bce4fd2f0184b81a1d996844bd6f826",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "LED2P1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "LED2P2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge19_1": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e7",
+        "Designator": "Servo-Front1",
+        "LCSC Part Name": "间距:2.54mm 1x3P 直插 方针",
+        "Supplier Part": "C2937625",
+        "Manufacturer": "XFCN(兴飞)",
+        "Manufacturer Part": "PZ254V-11-03P",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200309/C492402_8335C3D49C4E4C618838D59BB1D024C1.pdf",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "af4b4ddffc754c809db3fbd10e5ce24c",
+        "3D Model Title": "HDR-TH_3P-P2.54-M-LI-1X3P",
+        "3D Model Transform": "299.9994,99.99980000000001,454.32980532150276,90,0,0,0,0,-118.11",
+        "Pin Structure": "1x3P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "Square Pins",
+        "Mounting Type": "Straight",
+        "Number of Rows": "Plugin",
+        "Number of Pins": "3P",
+        "Current Rating (Max)": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Operating Temperature Range": "-40℃~+105℃",
+        "Color": "Black",
+        "Name": "ServoF1",
+        "Description": "Pin Structure:1x3P Pitch:2.54mm Row Spacing:- Circluar Pins/Square Pins:Square Pins Mounting Type:Straight Number of Rows:Plugin Number of Pins:3P Current Rating (Max):3A Voltage Rating (Max):250V Length of Mating Pin:6mm Insulation Height:2.5mm Length of",
+        "Unique ID": "gge19_1",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e9489",
+        "DeviceName": "PZ254V-11-03P",
+        "FootprintName": "SERVO PLUG",
+        "Device": "3bce4fd2f0184b81a1d996844bd6f826",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "+5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "SERVO1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge19_2": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e8",
+        "Designator": "Servo-Back1",
+        "LCSC Part Name": "间距:2.54mm 1x3P 直插 方针",
+        "Supplier Part": "C2937625",
+        "Manufacturer": "XFCN(兴飞)",
+        "Manufacturer Part": "PZ254V-11-03P",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200309/C492402_8335C3D49C4E4C618838D59BB1D024C1.pdf",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "af4b4ddffc754c809db3fbd10e5ce24c",
+        "3D Model Title": "HDR-TH_3P-P2.54-M-LI-1X3P",
+        "3D Model Transform": "299.9994,99.9998,454.32981,90,0,0,0,0,-118.11",
+        "Pin Structure": "1x3P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "Square Pins",
+        "Mounting Type": "Straight",
+        "Number of Rows": "Plugin",
+        "Number of Pins": "3P",
+        "Current Rating (Max)": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Operating Temperature Range": "-40℃~+105℃",
+        "Color": "Black",
+        "Name": "ServoB1",
+        "Description": "Pin Structure:1x3P Pitch:2.54mm Row Spacing:- Circluar Pins/Square Pins:Square Pins Mounting Type:Straight Number of Rows:Plugin Number of Pins:3P Current Rating (Max):3A Voltage Rating (Max):250V Length of Mating Pin:6mm Insulation Height:2.5mm Length of",
+        "Unique ID": "gge19_2",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e9536",
+        "DeviceName": "PZ254V-11-03P",
+        "FootprintName": "SERVO PLUG",
+        "Device": "3bce4fd2f0184b81a1d996844bd6f826",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "+5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "SERVO2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge6_1": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e9",
+        "Designator": "Mosfet1",
+        "LCSC Part Name": "1个N沟道 耐压:60V 电流:32A 停产",
+        "Supplier Part": "C243087",
+        "Manufacturer": "onsemi(安森美)",
+        "Manufacturer Part": "FQP30N06L",
+        "Supplier Footprint": "TO-220-3",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20220923/DB01B4617723520DCFE997B5B1D3C46E.pdf",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "604ab28a74a3437e80eabfad526142e7",
+        "3D Model Title": "TO-220AB-3_L10.2-W4.6-P2.54-L",
+        "3D Model Transform": "397.637,180.748,0,0,0,0,1.496,17.949,-196.85",
+        "Type": "1个NChannel",
+        "Drain Source Voltage (Vdss)": "60V",
+        "Continuous Drain Current (Id)": "",
+        "Power Dissipation (Pd)": "",
+        "Drain Source On Resistance (RDS(on)@Vgs,Id)": "",
+        "Gate Threshold Voltage (Vgs(th)@Id)": "2.5V@250uA",
+        "Total Gate Charge (Qg@Vgs)": "20nC@5V",
+        "Input Capacitance (Ciss@Vds)": "1.04nF@25V",
+        "Operating Temperature": "-55℃~+175℃@(Tj)",
+        "Name": "FQP30N06L",
+        "Description": "Type:1个NChannel Drain Source Voltage (Vdss):60V Continuous Drain Current (Id): Power Dissipation (Pd): Drain Source On Resistance (RDS(on)@Vgs,Id): Gate Threshold Voltage (Vgs(th)@Id):2.5V@250uA Total Gate Charge (Qg@Vgs):20nC@5V Input Capacitance (Ciss@V",
+        "Unique ID": "gge6_1",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e3312",
+        "DeviceName": "FQP30N06L",
+        "FootprintName": "TO-220AB-3_L10.2-W4.6-P2.54-L",
+        "Device": "3aeb79772352406e8fad8452aa67abd2",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "$1N13634",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTOR1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge5_1": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e10",
+        "Designator": "Motor1",
+        "Add into BOM": "yes",
+        "Description": "",
+        "Name": "",
+        "Unique ID": "gge5_1",
+        "3D Model": "e1f3d61a9861455f9537913506bc246e|user",
+        "3D Model Title": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+        "3D Model Transform": "291.33799,226.3774966058866,409.44799761569755,0,0,0,51.1811,-23.62205,-137.79528",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e3293",
+        "DeviceName": "JST_PHR-2",
+        "FootprintName": "JST_XH_02X2.54MM",
+        "Device": "69d7df3faddb477ebc6152f71b9cd251",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VCC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTOR1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge12": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e11",
+        "Designator": "R5",
+        "Add into BOM": "yes",
+        "Supplier Footprint": "0603",
+        "3D Model": "175c39f7d7e74979a4556ffed2186303|user",
+        "3D Model Title": "Resistor",
+        "3D Model Transform": "415.7471985121514,267.7388990683578,87.551,0,90,0,0,43.30709,-35.43307",
+        "Value": "10K",
+        "Name": "10K",
+        "Description": "",
+        "Unique ID": "gge12",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e3379",
+        "DeviceName": "Res_0603",
+        "FootprintName": "RES-TH_BD2.4-L6.3-P10.30-D0.6",
+        "Device": "df815d7f8b064b248063d9df45eef7bf",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTORIO1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge13": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e12",
+        "Designator": "R6",
+        "Add into BOM": "yes",
+        "Supplier Footprint": "0603",
+        "3D Model": "175c39f7d7e74979a4556ffed2186303|user",
+        "3D Model Title": "Resistor",
+        "3D Model Transform": "415.7471985121514,267.7388990683578,87.551,0,90,0,0,43.30709,-35.43307",
+        "Value": "330",
+        "Name": "330",
+        "Description": "",
+        "Unique ID": "gge13",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e3403",
+        "DeviceName": "Res_0603",
+        "FootprintName": "RES-TH_BD2.4-L6.3-P10.30-D0.6",
+        "Device": "df815d7f8b064b248063d9df45eef7bf",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "MOTORIO1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "$1N13634",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge8": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e13",
+        "Designator": "XT30",
+        "LCSC Part Name": "XT30UW防水锁扣镀金15A二芯母插头",
+        "Supplier Part": "C19268025",
+        "Manufacturer": "AMASS(艾迈斯)",
+        "Manufacturer Part": "XT30-Battery",
+        "Supplier Footprint": "-",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20231221/78A47C12D57CEEC1F37EAB36F210ACCA.pdf",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "8606296c6a2a4a0aa30f28b26a2c1e3a",
+        "3D Model Title": "CONN-TH_XT30UPB-M",
+        "3D Model Transform": "401.574,204.724,0,0,0,0,0,0,-78.74",
+        "Name": "XT30-Battery",
+        "Description": "",
+        "Unique ID": "gge8",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e1259",
+        "DeviceName": "XT30UW-F.G.Y",
+        "FootprintName": "CONN-TH_XT30UPB-M",
+        "Device": "a558154ab83d4c12b15a029b12689cc3",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VCC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge20": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e14",
+        "Designator": "LineSensor",
+        "Supplier": "LCSC",
+        "Supplier Part": "C7501246",
+        "Manufacturer": "Megastar(兆星)",
+        "Manufacturer Part": "ZX-IDC2.54-2-12PZZ",
+        "Name": "IDC 24P (V)",
+        "Add into BOM": "yes",
+        "Description": "",
+        "Unique ID": "gge20",
+        "3D Model": "c1434340d0274a8f88e0cd8f944342b3|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Title": "IDC-TH_24P-P2.54-V-R2-C12-S2.54",
+        "3D Model Transform": "1499.9970056149555,348.41476960628614,479.13290000000006,0,0,0,0,0,-125.98425",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e8922",
+        "DeviceName": "IDC 24P (V)",
+        "FootprintName": "IDC 24P V FP",
+        "Device": "91e2db5b9d7c4eceb1019b03a9ac59af",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "P15",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "P16",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "P13",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "P14",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "P11",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "P12",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "9": {
+          "name": "",
+          "number": "9",
+          "net": "P9",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "10": {
+          "name": "",
+          "number": "10",
+          "net": "P10",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "11": {
+          "name": "",
+          "number": "11",
+          "net": "P7",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "12": {
+          "name": "",
+          "number": "12",
+          "net": "P8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "13": {
+          "name": "",
+          "number": "13",
+          "net": "P5",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "14": {
+          "name": "",
+          "number": "14",
+          "net": "P6",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "15": {
+          "name": "",
+          "number": "15",
+          "net": "P3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "16": {
+          "name": "",
+          "number": "16",
+          "net": "P4",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "17": {
+          "name": "",
+          "number": "17",
+          "net": "P1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "18": {
+          "name": "",
+          "number": "18",
+          "net": "P2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "19": {
+          "name": "",
+          "number": "19",
+          "net": "ODD",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "20": {
+          "name": "",
+          "number": "20",
+          "net": "EVN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "21": {
+          "name": "",
+          "number": "21",
+          "net": "+5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "22": {
+          "name": "",
+          "number": "22",
+          "net": "+5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "23": {
+          "name": "",
+          "number": "23",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "24": {
+          "name": "",
+          "number": "24",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge6_2": {
+      "props": {
+        "Footprint": "75f1debe52ca4c12bb422a24d7c2a576",
+        "Designator": "Mosfet2",
+        "LCSC Part Name": "1个N沟道 耐压:60V 电流:32A 停产",
+        "Supplier Part": "C243087",
+        "Manufacturer": "onsemi(安森美)",
+        "Manufacturer Part": "FQP30N06L",
+        "Supplier Footprint": "TO-220-3",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20220923/DB01B4617723520DCFE997B5B1D3C46E.pdf",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "604ab28a74a3437e80eabfad526142e7",
+        "3D Model Title": "TO-220AB-3_L10.2-W4.6-P2.54-L",
+        "3D Model Transform": "397.637,180.748,0,0,0,0,1.496,17.949,-196.85",
+        "Type": "1个NChannel",
+        "Drain Source Voltage (Vdss)": "60V",
+        "Continuous Drain Current (Id)": "",
+        "Power Dissipation (Pd)": "",
+        "Drain Source On Resistance (RDS(on)@Vgs,Id)": "",
+        "Gate Threshold Voltage (Vgs(th)@Id)": "2.5V@250uA",
+        "Total Gate Charge (Qg@Vgs)": "20nC@5V",
+        "Input Capacitance (Ciss@Vds)": "1.04nF@25V",
+        "Operating Temperature": "-55℃~+175℃@(Tj)",
+        "Name": "FQP30N06L",
+        "Description": "Type:1个NChannel Drain Source Voltage (Vdss):60V Continuous Drain Current (Id): Power Dissipation (Pd): Drain Source On Resistance (RDS(on)@Vgs,Id): Gate Threshold Voltage (Vgs(th)@Id):2.5V@250uA Total Gate Charge (Qg@Vgs):20nC@5V Input Capacitance (Ciss@V",
+        "Unique ID": "gge6_2",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14165",
+        "DeviceName": "FQP30N06L",
+        "FootprintName": "TO-220AB-3_L10.2-W4.6-P2.54-L",
+        "Device": "3aeb79772352406e8fad8452aa67abd2",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "$1N14323",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTOR2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge6_4": {
+      "props": {
+        "Footprint": "75f1debe52ca4c12bb422a24d7c2a576",
+        "Designator": "Mosfet3",
+        "LCSC Part Name": "1个N沟道 耐压:60V 电流:32A 停产",
+        "Supplier Part": "C243087",
+        "Manufacturer": "onsemi(安森美)",
+        "Manufacturer Part": "FQP30N06L",
+        "Supplier Footprint": "TO-220-3",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20220923/DB01B4617723520DCFE997B5B1D3C46E.pdf",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "604ab28a74a3437e80eabfad526142e7",
+        "3D Model Title": "TO-220AB-3_L10.2-W4.6-P2.54-L",
+        "3D Model Transform": "397.637,180.748,0,0,0,0,1.496,17.949,-196.85",
+        "Type": "1个NChannel",
+        "Drain Source Voltage (Vdss)": "60V",
+        "Continuous Drain Current (Id)": "",
+        "Power Dissipation (Pd)": "",
+        "Drain Source On Resistance (RDS(on)@Vgs,Id)": "",
+        "Gate Threshold Voltage (Vgs(th)@Id)": "2.5V@250uA",
+        "Total Gate Charge (Qg@Vgs)": "20nC@5V",
+        "Input Capacitance (Ciss@Vds)": "1.04nF@25V",
+        "Operating Temperature": "-55℃~+175℃@(Tj)",
+        "Name": "FQP30N06L",
+        "Description": "Type:1个NChannel Drain Source Voltage (Vdss):60V Continuous Drain Current (Id): Power Dissipation (Pd): Drain Source On Resistance (RDS(on)@Vgs,Id): Gate Threshold Voltage (Vgs(th)@Id):2.5V@250uA Total Gate Charge (Qg@Vgs):20nC@5V Input Capacitance (Ciss@V",
+        "Unique ID": "gge6_4",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14531",
+        "DeviceName": "FQP30N06L",
+        "FootprintName": "TO-220AB-3_L10.2-W4.6-P2.54-L",
+        "Device": "3aeb79772352406e8fad8452aa67abd2",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "$1N14689",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTOR3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge6_3": {
+      "props": {
+        "Footprint": "75f1debe52ca4c12bb422a24d7c2a576",
+        "Designator": "Mosfet4",
+        "LCSC Part Name": "1个N沟道 耐压:60V 电流:32A 停产",
+        "Supplier Part": "C243087",
+        "Manufacturer": "onsemi(安森美)",
+        "Manufacturer Part": "FQP30N06L",
+        "Supplier Footprint": "TO-220-3",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20220923/DB01B4617723520DCFE997B5B1D3C46E.pdf",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "604ab28a74a3437e80eabfad526142e7",
+        "3D Model Title": "TO-220AB-3_L10.2-W4.6-P2.54-L",
+        "3D Model Transform": "397.637,180.748,0,0,0,0,1.496,17.949,-196.85",
+        "Type": "1个NChannel",
+        "Drain Source Voltage (Vdss)": "60V",
+        "Continuous Drain Current (Id)": "",
+        "Power Dissipation (Pd)": "",
+        "Drain Source On Resistance (RDS(on)@Vgs,Id)": "",
+        "Gate Threshold Voltage (Vgs(th)@Id)": "2.5V@250uA",
+        "Total Gate Charge (Qg@Vgs)": "20nC@5V",
+        "Input Capacitance (Ciss@Vds)": "1.04nF@25V",
+        "Operating Temperature": "-55℃~+175℃@(Tj)",
+        "Name": "FQP30N06L",
+        "Description": "Type:1个NChannel Drain Source Voltage (Vdss):60V Continuous Drain Current (Id): Power Dissipation (Pd): Drain Source On Resistance (RDS(on)@Vgs,Id): Gate Threshold Voltage (Vgs(th)@Id):2.5V@250uA Total Gate Charge (Qg@Vgs):20nC@5V Input Capacitance (Ciss@V",
+        "Unique ID": "gge6_3",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14348",
+        "DeviceName": "FQP30N06L",
+        "FootprintName": "TO-220AB-3_L10.2-W4.6-P2.54-L",
+        "Device": "3aeb79772352406e8fad8452aa67abd2",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "$1N14506",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTOR4",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge5_2": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e29",
+        "Designator": "Motor2",
+        "Add into BOM": "yes",
+        "Description": "",
+        "Name": "",
+        "Unique ID": "gge5_2",
+        "3D Model": "e1f3d61a9861455f9537913506bc246e|user",
+        "3D Model Title": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+        "3D Model Transform": "291.33799,226.3774966058866,409.44799761569755,0,0,0,51.1811,-23.62205,-137.79528",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14146",
+        "DeviceName": "JST_PHR-2",
+        "FootprintName": "JST_XH_02X2.54MM",
+        "Device": "69d7df3faddb477ebc6152f71b9cd251",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VCC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTOR2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge5_4": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e30",
+        "Designator": "Motor3",
+        "Add into BOM": "yes",
+        "Description": "",
+        "Name": "",
+        "Unique ID": "gge5_4",
+        "3D Model": "e1f3d61a9861455f9537913506bc246e|user",
+        "3D Model Title": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+        "3D Model Transform": "291.33799,226.3774966058866,409.44799761569755,0,0,0,51.1811,-23.62205,-137.79528",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14512",
+        "DeviceName": "JST_PHR-2",
+        "FootprintName": "JST_XH_02X2.54MM",
+        "Device": "69d7df3faddb477ebc6152f71b9cd251",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VCC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTOR3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge5_3": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e31",
+        "Designator": "Motor4",
+        "Add into BOM": "yes",
+        "Description": "",
+        "Name": "",
+        "Unique ID": "gge5_3",
+        "3D Model": "e1f3d61a9861455f9537913506bc246e|user",
+        "3D Model Title": "JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+        "3D Model Transform": "291.33799,226.3774966058866,409.44799761569755,0,0,0,51.1811,-23.62205,-137.79528",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14329",
+        "DeviceName": "JST_PHR-2",
+        "FootprintName": "JST_XH_02X2.54MM",
+        "Device": "69d7df3faddb477ebc6152f71b9cd251",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VCC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTOR4",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge12_1": {
+      "props": {
+        "Footprint": "2ae8382a18b54855b45a0a5e45787966",
+        "Designator": "R7",
+        "Add into BOM": "yes",
+        "Supplier Footprint": "0603",
+        "3D Model": "175c39f7d7e74979a4556ffed2186303|user",
+        "3D Model Title": "Resistor",
+        "3D Model Transform": "415.7471985121514,267.7388990683578,87.551,0,90,0,0,43.30709,-35.43307",
+        "Value": "10K",
+        "Name": "10K",
+        "Description": "",
+        "Unique ID": "gge12_1",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14232",
+        "DeviceName": "Res_0603",
+        "FootprintName": "RES-TH_BD2.4-L6.3-P10.30-D0.6",
+        "Device": "df815d7f8b064b248063d9df45eef7bf",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTORIO2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge13_1": {
+      "props": {
+        "Footprint": "2ae8382a18b54855b45a0a5e45787966",
+        "Designator": "R8",
+        "Add into BOM": "yes",
+        "Supplier Footprint": "0603",
+        "3D Model": "175c39f7d7e74979a4556ffed2186303|user",
+        "3D Model Title": "Resistor",
+        "3D Model Transform": "415.7471985121514,267.7388990683578,87.551,0,90,0,0,43.30709,-35.43307",
+        "Value": "330",
+        "Name": "330",
+        "Description": "",
+        "Unique ID": "gge13_1",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14256",
+        "DeviceName": "Res_0603",
+        "FootprintName": "RES-TH_BD2.4-L6.3-P10.30-D0.6",
+        "Device": "df815d7f8b064b248063d9df45eef7bf",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "MOTORIO2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "$1N14323",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge12_2": {
+      "props": {
+        "Footprint": "2ae8382a18b54855b45a0a5e45787966",
+        "Designator": "R9",
+        "Add into BOM": "yes",
+        "Supplier Footprint": "0603",
+        "3D Model": "175c39f7d7e74979a4556ffed2186303|user",
+        "3D Model Title": "Resistor",
+        "3D Model Transform": "415.7471985121514,267.7388990683578,87.551,0,90,0,0,43.30709,-35.43307",
+        "Value": "10K",
+        "Name": "10K",
+        "Description": "",
+        "Unique ID": "gge12_2",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14415",
+        "DeviceName": "Res_0603",
+        "FootprintName": "RES-TH_BD2.4-L6.3-P10.30-D0.6",
+        "Device": "df815d7f8b064b248063d9df45eef7bf",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTORIO4",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge13_2": {
+      "props": {
+        "Footprint": "2ae8382a18b54855b45a0a5e45787966",
+        "Designator": "R10",
+        "Add into BOM": "yes",
+        "Supplier Footprint": "0603",
+        "3D Model": "175c39f7d7e74979a4556ffed2186303|user",
+        "3D Model Title": "Resistor",
+        "3D Model Transform": "415.7471985121514,267.7388990683578,87.551,0,90,0,0,43.30709,-35.43307",
+        "Value": "330",
+        "Name": "330",
+        "Description": "",
+        "Unique ID": "gge13_2",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14439",
+        "DeviceName": "Res_0603",
+        "FootprintName": "RES-TH_BD2.4-L6.3-P10.30-D0.6",
+        "Device": "df815d7f8b064b248063d9df45eef7bf",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "MOTORIO4",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "$1N14506",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge12_3": {
+      "props": {
+        "Footprint": "2ae8382a18b54855b45a0a5e45787966",
+        "Designator": "R11",
+        "Add into BOM": "yes",
+        "Supplier Footprint": "0603",
+        "3D Model": "175c39f7d7e74979a4556ffed2186303|user",
+        "3D Model Title": "Resistor",
+        "3D Model Transform": "415.7471985121514,267.7388990683578,87.551,0,90,0,0,43.30709,-35.43307",
+        "Value": "10K",
+        "Name": "10K",
+        "Description": "",
+        "Unique ID": "gge12_3",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14598",
+        "DeviceName": "Res_0603",
+        "FootprintName": "RES-TH_BD2.4-L6.3-P10.30-D0.6",
+        "Device": "df815d7f8b064b248063d9df45eef7bf",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTORIO3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge13_3": {
+      "props": {
+        "Footprint": "2ae8382a18b54855b45a0a5e45787966",
+        "Designator": "R12",
+        "Add into BOM": "yes",
+        "Supplier Footprint": "0603",
+        "3D Model": "175c39f7d7e74979a4556ffed2186303|user",
+        "3D Model Title": "Resistor",
+        "3D Model Transform": "415.7471985121514,267.7388990683578,87.551,0,90,0,0,43.30709,-35.43307",
+        "Value": "330",
+        "Name": "330",
+        "Description": "",
+        "Unique ID": "gge13_3",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14622",
+        "DeviceName": "Res_0603",
+        "FootprintName": "RES-TH_BD2.4-L6.3-P10.30-D0.6",
+        "Device": "df815d7f8b064b248063d9df45eef7bf",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "MOTORIO3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "$1N14689",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge19_3": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e38",
+        "Designator": "Servo-Back2",
+        "LCSC Part Name": "间距:2.54mm 1x3P 直插 方针",
+        "Supplier Part": "C2937625",
+        "Manufacturer": "XFCN(兴飞)",
+        "Manufacturer Part": "PZ254V-11-03P",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200309/C492402_8335C3D49C4E4C618838D59BB1D024C1.pdf",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "af4b4ddffc754c809db3fbd10e5ce24c",
+        "3D Model Title": "HDR-TH_3P-P2.54-M-LI-1X3P",
+        "3D Model Transform": "299.9994,99.9998,454.32981,90,0,0,0,0,-118.11",
+        "Pin Structure": "1x3P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "Square Pins",
+        "Mounting Type": "Straight",
+        "Number of Rows": "Plugin",
+        "Number of Pins": "3P",
+        "Current Rating (Max)": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Operating Temperature Range": "-40℃~+105℃",
+        "Color": "Black",
+        "Name": "ServoB2",
+        "Description": "Pin Structure:1x3P Pitch:2.54mm Row Spacing:- Circluar Pins/Square Pins:Square Pins Mounting Type:Straight Number of Rows:Plugin Number of Pins:3P Current Rating (Max):3A Voltage Rating (Max):250V Length of Mating Pin:6mm Insulation Height:2.5mm Length of",
+        "Unique ID": "gge19_3",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14724",
+        "DeviceName": "PZ254V-11-03P",
+        "FootprintName": "SERVO PLUG",
+        "Device": "3bce4fd2f0184b81a1d996844bd6f826",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "+5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "SERVO2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge19_4": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e39",
+        "Designator": "Servo-Front2",
+        "LCSC Part Name": "间距:2.54mm 1x3P 直插 方针",
+        "Supplier Part": "C2937625",
+        "Manufacturer": "XFCN(兴飞)",
+        "Manufacturer Part": "PZ254V-11-03P",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200309/C492402_8335C3D49C4E4C618838D59BB1D024C1.pdf",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "af4b4ddffc754c809db3fbd10e5ce24c",
+        "3D Model Title": "HDR-TH_3P-P2.54-M-LI-1X3P",
+        "3D Model Transform": "299.9994,99.99980000000001,454.32980532150276,90,0,0,0,0,-118.11",
+        "Pin Structure": "1x3P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "Square Pins",
+        "Mounting Type": "Straight",
+        "Number of Rows": "Plugin",
+        "Number of Pins": "3P",
+        "Current Rating (Max)": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Operating Temperature Range": "-40℃~+105℃",
+        "Color": "Black",
+        "Name": "ServoF2",
+        "Description": "Pin Structure:1x3P Pitch:2.54mm Row Spacing:- Circluar Pins/Square Pins:Square Pins Mounting Type:Straight Number of Rows:Plugin Number of Pins:3P Current Rating (Max):3A Voltage Rating (Max):250V Length of Mating Pin:6mm Insulation Height:2.5mm Length of",
+        "Unique ID": "gge19_4",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14771",
+        "DeviceName": "PZ254V-11-03P",
+        "FootprintName": "SERVO PLUG",
+        "Device": "3bce4fd2f0184b81a1d996844bd6f826",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Device",
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "+5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "SERVO1",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge14_1": {
+      "props": {
+        "Footprint": "68d020c9cb70422e97678731316b6c41",
+        "Designator": "D7",
+        "Add into BOM": "yes",
+        "Supplier Footprint": "DO-41",
+        "3D Model": "b34db677f6b245b3a34335248e53f22a|user",
+        "3D Model Title": "Diode SMA",
+        "3D Model Transform": "207.8736082601547,114.96040300369262,94.95201794624327,0,0,0,0,0,0",
+        "Description": "",
+        "Name": "",
+        "Unique ID": "gge14_1",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14291",
+        "DeviceName": "1N4007",
+        "FootprintName": "SMA_L4.3-W2.6-LS5.2-RD",
+        "Device": "d1e8403d434649f29fa995216e5ae824",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VCC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTOR2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge14_2": {
+      "props": {
+        "Footprint": "68d020c9cb70422e97678731316b6c41",
+        "Designator": "D8",
+        "Add into BOM": "yes",
+        "Supplier Footprint": "DO-41",
+        "3D Model": "b34db677f6b245b3a34335248e53f22a|user",
+        "3D Model Title": "Diode SMA",
+        "3D Model Transform": "207.8736082601547,114.96040300369262,94.95201794624327,0,0,0,0,0,0",
+        "Description": "",
+        "Name": "",
+        "Unique ID": "gge14_2",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14474",
+        "DeviceName": "1N4007",
+        "FootprintName": "SMA_L4.3-W2.6-LS5.2-RD",
+        "Device": "d1e8403d434649f29fa995216e5ae824",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VCC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTOR4",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge14_3": {
+      "props": {
+        "Footprint": "68d020c9cb70422e97678731316b6c41",
+        "Designator": "D9",
+        "Add into BOM": "yes",
+        "Supplier Footprint": "DO-41",
+        "3D Model": "b34db677f6b245b3a34335248e53f22a|user",
+        "3D Model Title": "Diode SMA",
+        "3D Model Transform": "207.8736082601547,114.96040300369262,94.95201794624327,0,0,0,0,0,0",
+        "Description": "",
+        "Name": "",
+        "Unique ID": "gge14_3",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e14657",
+        "DeviceName": "1N4007",
+        "FootprintName": "SMA_L4.3-W2.6-LS5.2-RD",
+        "Device": "d1e8403d434649f29fa995216e5ae824",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VCC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MOTOR3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge17_1": {
+      "props": {
+        "Footprint": "ee4d602eae61447496a75839ebb65c17_e2765",
+        "Designator": "DEBUG",
+        "LCSC Part Name": "间距:2.54mm 1x3P 直插 方针",
+        "Supplier Part": "C2937625",
+        "Manufacturer": "XFCN(兴飞)",
+        "Manufacturer Part": "DEBUG",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://atta.szlcsc.com/upload/public/pdf/source/20200309/C492402_8335C3D49C4E4C618838D59BB1D024C1.pdf",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "af4b4ddffc754c809db3fbd10e5ce24c",
+        "3D Model Title": "HDR-TH_3P-P2.54-M-LI-1X3P",
+        "3D Model Transform": "299.9994,100,0,0,0,0,0,0,-118.11",
+        "Pin Structure": "1x3P",
+        "Pitch": "2.54mm",
+        "Row Spacing": "-",
+        "Circluar Pins/Square Pins": "Square Pins",
+        "Mounting Type": "Straight",
+        "Number of Rows": "Plugin",
+        "Number of Pins": "3P",
+        "Current Rating (Max)": "3A",
+        "Voltage Rating (Max)": "250V",
+        "Length of Mating Pin": "6mm",
+        "Insulation Height": "2.5mm",
+        "Length of End Connection Pin": "3mm",
+        "Operating Temperature Range": "-40℃~+105℃",
+        "Color": "Black",
+        "Name": "DEBUG",
+        "Description": "Pin Structure:1x3P Pitch:2.54mm Row Spacing:- Circluar Pins/Square Pins:Square Pins Mounting Type:Straight Number of Rows:Plugin Number of Pins:3P Current Rating (Max):3A Voltage Rating (Max):250V Length of Mating Pin:6mm Insulation Height:2.5mm Length of",
+        "Unique ID": "gge17_1",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e12923",
+        "DeviceName": "PZ254V-11-03P",
+        "FootprintName": "HDR-TH_3P-P2.54-V-M",
+        "Device": "3bce4fd2f0184b81a1d996844bd6f826",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "+5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "VCC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge22_1": {
+      "props": {
+        "Footprint": "25ee242b44974545a06551182a1af926",
+        "Designator": "R14",
+        "LCSC Part Name": "LCOIL,0.000022H,3.6A,SMDSOLDERING",
+        "Supplier Part": "C9900020709",
+        "Manufacturer": "",
+        "Manufacturer Part": "solder jumper",
+        "Supplier Footprint": "SMD",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "",
+        "3D Model Transform": "",
+        "Name": "solder jumper",
+        "Description": "",
+        "Unique ID": "gge22_1",
+        "3D Model Title": "",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1e16703",
+        "DeviceName": "LCOIL,0.000022H,3.6A,SMDSOLDERING",
+        "FootprintName": "SOLDERJUMPER",
+        "Device": "faaba2d9adb74b3ab53e3c4b7a688359",
+        "PCB Layer": "BottomLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "+5V",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "$1N1615",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    }
+  },
+  "designRule": {
+    "trackPhysics": {
+      "copperThickness1oz": {
+        "name": "copperThickness1oz",
+        "isDefault": true,
+        "unit": "mm",
+        "strokeValue": {
+          "1": {
+            "default": 0.70000114,
+            "min": 0.127,
+            "max": 2.54
+          }
+        }
+      },
+      "copperThickness2oz": {
+        "name": "copperThickness2oz",
+        "isDefault": false,
+        "unit": "mm",
+        "strokeValue": {
+          "1": {
+            "default": 0.254,
+            "min": 0.20299934,
+            "max": 2.54
+          }
+        }
+      }
+    },
+    "netRule": {
+      "+5V": {
+        "net": "+5V",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "VCC": {
+        "net": "VCC",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "MOTOR1": {
+        "net": "MOTOR1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P1": {
+        "net": "P1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "+3V3": {
+        "net": "+3V3",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P2": {
+        "net": "P2",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P3": {
+        "net": "P3",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P4": {
+        "net": "P4",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P5": {
+        "net": "P5",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P6": {
+        "net": "P6",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P7": {
+        "net": "P7",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P8": {
+        "net": "P8",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P9": {
+        "net": "P9",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P10": {
+        "net": "P10",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P11": {
+        "net": "P11",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P12": {
+        "net": "P12",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P13": {
+        "net": "P13",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P14": {
+        "net": "P14",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P15": {
+        "net": "P15",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "SERVO2": {
+        "net": "SERVO2",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "LED2P1": {
+        "net": "LED2P1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "P16": {
+        "net": "P16",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "LED2P2": {
+        "net": "LED2P2",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "ARGB1": {
+        "net": "ARGB1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "EVN": {
+        "net": "EVN",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "ODD": {
+        "net": "ODD",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "SERVO1": {
+        "net": "SERVO1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "MOTORIO4": {
+        "net": "MOTORIO4",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "MOTORIO2": {
+        "net": "MOTORIO2",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "MOTORIO3": {
+        "net": "MOTORIO3",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "MOTORIO1": {
+        "net": "MOTORIO1",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "$1N13634": {
+        "net": "$1N13634",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "MOTOR2": {
+        "net": "MOTOR2",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "MOTOR3": {
+        "net": "MOTOR3",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "$1N14323": {
+        "net": "$1N14323",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "$1N14689": {
+        "net": "$1N14689",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "$1N14506": {
+        "net": "$1N14506",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "GND": {
+        "net": "GND",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "MOTOR4": {
+        "net": "MOTOR4",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "$1N1615": {
+        "net": "$1N1615",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      }
+    }
+  },
+  "netClass": {},
+  "equalLengthNetGroup": {},
+  "differentialPair": {},
+  "differentialPairGroups": {}
+}
